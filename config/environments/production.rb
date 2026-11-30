@@ -107,15 +107,11 @@ Rails.application.configure do
   config.action_mailer.perform_caching = false
   config.action_mailer.asset_host = ENV['HOST_NAME']
 
-  # Actually send emails, but use sendinblue/brevo in production and Mailtrap in staging
-  if ENV['SENDINBLUE_USER_NAME'].present?
-    config.action_mailer.delivery_method = :smtp
-    config.action_mailer.smtp_settings = {
-      user_name: ENV['SENDINBLUE_USER_NAME'],
-      password: ENV['SENDINBLUE_SMTP_KEY'],
-      address: 'smtp-relay.brevo.com',
-      port: '587',
-      authentication: 'cram_md5'
+  # Actually send emails, but use brevo in production and Mailtrap in staging
+  if ENV['BREVO_API_KEY'].present?
+    config.action_mailer.delivery_method = :brevo
+    config.action_mailer.brevo_settings = {
+      api_key: ENV.fetch('BREVO_API_KEY'),
     }
   elsif ENV['MAILTRAP_USER_NAME'].present? && ENV['FEATURE_SEND_STAGING_EMAILS'].to_b
     config.action_mailer.delivery_method = :smtp
