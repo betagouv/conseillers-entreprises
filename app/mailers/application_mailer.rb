@@ -8,4 +8,12 @@ class ApplicationMailer < ActionMailer::Base
   helper :mailto
 
   layout 'mailers'
+
+  before_deliver :flag_sandbox, if: -> { ENV['DEVELOPMENT_USE_BREVO'] }
+
+  private
+
+  def flag_sandbox
+    headers['X-Sib-Sandbox'] = 'drop'
+  end
 end
