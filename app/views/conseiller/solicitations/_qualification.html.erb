@@ -20,7 +20,7 @@
       <% if qualification.details.present? %>
         <p class="fr-text--sm"><%= qualification.details %></p>
       <% end %>
-      <%= form_with model: qualification, url: update_qualification_feedback_conseiller_solicitation_path(solicitation), method: :patch, data: { turbo: false } do |form| %>
+      <%= form_with model: qualification, url: conseiller_solicitation_qualification_path(solicitation), data: { turbo: false } do |form| %>
         <div class="fr-input-group">
           <%= form.label :feedback, t('.feedback_label'), class: 'fr-label', for: "qualification-feedback-#{solicitation.id}" %>
           <%= form.text_area :feedback, class: 'fr-input', rows: 3, id: "qualification-feedback-#{solicitation.id}" %>

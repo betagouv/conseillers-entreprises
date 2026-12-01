@@ -83,8 +83,8 @@ Rails.application.routes.draw do
         post :update_badges
         post :prepare_diagnosis
         patch :mark_as_spam
-        patch :update_qualification_feedback
       end
+      resource :qualification, only: :update, module: :solicitations
       collection do
         get :processed, path: 'mises-en-relation'
         get :canceled, path: 'abandonnees'

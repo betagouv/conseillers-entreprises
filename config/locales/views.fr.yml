@@ -425,6 +425,9 @@ fr:
           go: 'Qualification IA : la demande peut être traitée'
           pending: 'Qualification IA : en attente'
           stop: 'Qualification IA : la demande ne peut pas être traitée en l’état'
+      qualifications:
+        update:
+          saved: Retour enregistré.
       retry_diagnosis:
         prepare_diagnosis_retry: Réessayer
         start_auto_diagnosis: Analyse automatique
@@ -456,8 +459,6 @@ fr:
         canceled: Abandonnées
         index: Reçues
         processed: Mises en relation
-      update_qualification_feedback:
-        saved: Retour enregistré.
   contacts:
     needs_historic:
       title_html: Liste des besoins pour %{name} <span class="fr-text--lg">(%{email})</span>
