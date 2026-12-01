@@ -30,13 +30,13 @@
 
 .annuaire-cell--changes
   &[data-changes="touched"]
-    background-color: #f9faff
+    background-color: var(--blue-ecume-975-75)
   &[data-changes="updated"]
-    background-color: #ffeac9
+    background-color: var(--yellow-tournesol-950-100)
   &[data-changes="created"]
-    background-color: #baffd3
+    background-color: var(--green-emeraude-950-100)
   &[data-changes="removed"]
-    background-color: #f6ddd9
+    background-color: var(--pink-macaron-925-125)
 
 .annuaire-cell--highlighted
   position: relative
@@ -91,16 +91,16 @@
     margin-inline-start: 1em
   &[data-type='+']
     span
-      background-color: #baffd3
+      background-color: var(--green-emeraude-950-100)
   &[data-type='~']
     span
-      background-color: #f6ddd9
+      background-color: var(--pink-macaron-925-125)
     span:last-child
-      background-color: #baffd3
+      background-color: var(--green-emeraude-950-100)
       &:before
         background-color: white
         content: '➡'
         padding-inline: 1em
   &[data-type='-']
     span
-      background-color: #f6ddd9
+      background-color: var(--pink-macaron-925-125)
