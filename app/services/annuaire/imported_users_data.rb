@@ -109,7 +109,7 @@ module Annuaire
         end
 
         if antenne.import_change_type == :touched
-          experts_changes = experts.keys.map(&:import_change_type).uniq
+          experts_changes = experts.keys.excluding(NO_EXPERT).map(&:import_change_type).uniq
           if experts_changes != [:touched]
             antenne.import_change_type = :updated
           end
