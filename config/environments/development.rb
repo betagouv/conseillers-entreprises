@@ -50,8 +50,20 @@ Rails.application.configure do
   # We use https even for local development (see Procfile.dev and the localhost gem)
   config.force_ssl = true
 
-  # Use LetterOpener
-  config.action_mailer.delivery_method = :letter_opener_web
+  if ENV['DEVELOPMENT_USE_BREVO']
+    config.action_mailer.delivery_method = :letter_opener_web
+    raise 'Missing BREVO_API_KEY for DEVELOPMENT_USE_BREVO' if ENV['BREVO_API_KEY'].blank?
+
+    ENV['FEATURE_MAINTENANCE_BANNER_TITLE'] = 'Warning: DEVELOPMENT_USE_BREVO is enabled.'
+    ENV['FEATURE_MAINTENANCE_BANNER_DESCRIPTION'] = 'You’re sending emails to brevo with X-Sib-Sandbox=drop.'
+    config.action_mailer.delivery_method = :brevo
+    config.action_mailer.brevo_settings = {
+      api_key: ENV.fetch('BREVO_API_KEY')
+    }
+  else
+    # Use LetterOpener normally
+    config.action_mailer.delivery_method = :letter_opener_web
+  end
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
