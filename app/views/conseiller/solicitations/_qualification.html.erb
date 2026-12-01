@@ -15,7 +15,7 @@
       <p class="fr-text--sm fr-mb-0"><%= t('.pending_explanation') %></p>
     <% else %>
       <p class="fr-text--xs fr-text-mention--grey fr-mb-2w">
-        <%= t('.qualified_at', date: l(qualification.qualified_at.to_date), time: l(qualification.qualified_at, format: '%H:%M')) %>
+        <%= t('.qualified_at', date: l(qualification.qualified_at, format: :long_sentence)) %>
       </p>
       <% if qualification.details.present? %>
         <p class="fr-text--sm"><%= qualification.details %></p>

@@ -419,7 +419,7 @@ fr:
           pending: IA en attente
           stop: IA STOP
         pending_explanation: Le service de qualification n’a pas encore analysé cette sollicitation.
-        qualified_at: Qualifiée le %{date} à %{time}
+        qualified_at: Qualifiée le %{date}
         submit: Enregistrer
         title:
           go: 'Qualification IA : la demande peut être traitée'
