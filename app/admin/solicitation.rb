@@ -236,7 +236,7 @@ ActiveAdmin.register Solicitation do
           row :qualified_at
           row :details
           row :feedback
-          row :feedback_user
+          row :author
         end
       else
         para t('conseiller.solicitations.qualification.title.pending')

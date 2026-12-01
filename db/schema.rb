@@ -491,10 +491,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.string "details"
     t.datetime "qualified_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.text "feedback"
-    t.bigint "feedback_user_id"
+    t.bigint "author_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["feedback_user_id"], name: "index_qualifications_on_feedback_user_id"
+    t.index ["author_id"], name: "index_qualifications_on_author_id"
     t.index ["solicitation_id"], name: "index_qualifications_on_solicitation_id", unique: true
   end
 
@@ -565,12 +565,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.bigint "cooperation_id"
     t.string "provenance_detail"
     t.string "insee_code"
+    t.text "qualification_feedback"
+    t.boolean "qualification_disagreement", default: false, null: false
+    t.bigint "qualification_feedback_user_id"
     t.index ["code_region"], name: "index_solicitations_on_code_region"
     t.index ["cooperation_id"], name: "index_solicitations_on_cooperation_id"
     t.index ["email"], name: "index_solicitations_on_email"
     t.index ["landing_id"], name: "index_solicitations_on_landing_id"
     t.index ["landing_slug"], name: "index_solicitations_on_landing_slug"
     t.index ["landing_subject_id"], name: "index_solicitations_on_landing_subject_id"
+    t.index ["qualification_feedback_user_id"], name: "index_solicitations_on_qualification_feedback_user_id"
     t.index ["siret"], name: "index_solicitations_on_siret"
     t.index ["status", "completed_at"], name: "index_solicitations_on_status_and_completed_at"
     t.index ["status"], name: "index_solicitations_on_status"
@@ -747,7 +751,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
   add_foreign_key "needs", "subjects"
   add_foreign_key "profil_pictures", "users"
   add_foreign_key "qualifications", "solicitations", on_delete: :cascade
-  add_foreign_key "qualifications", "users", column: "feedback_user_id", on_delete: :nullify
+  add_foreign_key "qualifications", "users", column: "author_id", on_delete: :nullify
   add_foreign_key "reminders_actions", "needs"
   add_foreign_key "reminders_registers", "experts"
   add_foreign_key "shared_satisfactions", "company_satisfactions"
@@ -756,6 +760,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
   add_foreign_key "solicitations", "cooperations"
   add_foreign_key "solicitations", "landing_subjects"
   add_foreign_key "solicitations", "landings"
+  add_foreign_key "solicitations", "users", column: "qualification_feedback_user_id", on_delete: :nullify
   add_foreign_key "subject_answer_groupings", "institutions"
   add_foreign_key "subject_answers", "subject_questions"
   add_foreign_key "subject_questions", "subjects"

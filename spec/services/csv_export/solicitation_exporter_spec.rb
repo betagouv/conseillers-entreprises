@@ -9,7 +9,7 @@ describe CsvExport::SolicitationExporter, CsvExport do
 
   let!(:date) { d = DateTime.parse('3rd Feb 2022 04:05:06+01:00') }
   let!(:solicitation) { create :solicitation, created_at: date, id: 1234, full_name: 'Dennis Meadows', email: 'meadows@fossil.com', phone_number: 'xx', siret: '12345678900011', description: 'Description', landing_subject: landing_subject, status: :processed, form_info: { origin_id: 'aze123', origin_url: 'www.example.fr' } }
-  let!(:qualification) { create :qualification, :stop, solicitation: solicitation, qualified_at: date, feedback: 'Pas clair', feedback_user: create(:user, full_name: 'Jean Dupont') }
+  let!(:qualification) { create :qualification, :stop, solicitation: solicitation, qualified_at: date, feedback: 'Pas clair', author: create(:user, full_name: 'Jean Dupont') }
   let!(:diagnosis) { create :diagnosis, solicitation: solicitation, facility: facility, advisor: create(:user, full_name: 'Valérie Masson-Delmotte') }
   let!(:facility) { create :facility, code_effectif: 12, naf_code: '4618Z', siret: '12345678900011', insee_code: "22100", company: create(:company, name: 'Fossil', legal_form_code: "5710",) }
   let!(:region) { DecoupageAdministratif::Region.new(code: '53', nom: 'Bretagne', zone: "metro") }

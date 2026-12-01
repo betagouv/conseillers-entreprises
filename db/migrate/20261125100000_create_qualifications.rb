@@ -6,7 +6,7 @@ class CreateQualifications < ActiveRecord::Migration[8.1]
       t.string :details
       t.datetime :qualified_at, null: false, default: -> { 'CURRENT_TIMESTAMP' }
       t.text :feedback
-      t.references :feedback_user, foreign_key: { to_table: :users, on_delete: :nullify }
+      t.references :author, foreign_key: { to_table: :users, on_delete: :nullify }
 
       t.timestamps
     end

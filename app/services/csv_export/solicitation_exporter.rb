@@ -95,13 +95,13 @@ module CsvExport
         solicitation_qualified_at: -> { I18n.l(qualification.qualified_at, format: :admin) if qualification.present? },
         solicitation_qualification_details: -> { qualification&.details },
         solicitation_qualification_feedback: -> { qualification&.feedback },
-        solicitation_qualification_feedback_user: -> { qualification&.feedback_user&.full_name },
+        solicitation_qualification_author: -> { qualification&.author&.full_name },
       }
     end
 
     def preloaded_associations
       [
-        :diagnosis, :facility, :badges, :landing_theme, :landing, :subject, :facility, qualification: :feedback_user, diagnosis: :company
+        :diagnosis, :facility, :badges, :landing_theme, :landing, :subject, :facility, qualification: :author, diagnosis: :company
       ]
     end
 

@@ -85,7 +85,7 @@ RSpec.describe Conseiller::SolicitationsController do
 
       expect(solicitation.qualification.reload).to have_attributes(
         feedback: 'Le besoin est clair au téléphone',
-        feedback_user: current_user
+        author: current_user
       )
       expect(response).to redirect_to conseiller_solicitation_path(solicitation)
     end

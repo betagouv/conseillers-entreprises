@@ -92,7 +92,7 @@ class Conseiller::SolicitationsController < ApplicationController
     authorize @solicitation, :update?
     qualification = Qualification.find_by!(solicitation: @solicitation)
     feedback_params = params.expect(qualification: [:feedback])
-    if qualification.update(feedback_params.merge(feedback_user: current_user))
+    if qualification.update(feedback_params.merge(author: current_user))
       flash.notice = t('.saved')
     else
       flash.alert = qualification.errors.full_messages.to_sentence

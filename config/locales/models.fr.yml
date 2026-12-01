@@ -507,9 +507,9 @@ fr:
         quo: Pas de réponse
         taking_care: Pris en charge
       qualification:
+        author: Auteur du retour sur la qualification
         details: Motif de la qualification
         feedback: Retour sur la qualification
-        feedback_user: Auteur du retour sur la qualification
         qualified: Verdict de qualification
         qualified_at: Date de qualification
         solicitation: Sollicitation
@@ -1299,9 +1299,9 @@ fr:
     solicitation_provenance_detail: Détail de la source
     solicitation_provenance_title: Intitulé de la source
     solicitation_qualification: Qualification IA
+    solicitation_qualification_author: Auteur du retour sur la qualification IA
     solicitation_qualification_details: Motif de la qualification IA
     solicitation_qualification_feedback: Retour sur la qualification IA
-    solicitation_qualification_feedback_user: Auteur du retour sur la qualification IA
     solicitation_qualified_at: Date de qualification IA
     solicitation_status: Statut de la sollicitation
     status: Statut
