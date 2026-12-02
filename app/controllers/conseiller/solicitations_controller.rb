@@ -160,8 +160,8 @@ class Conseiller::SolicitationsController < ApplicationController
     # and group the history rows of the same facility
     result.transform_values! do |h|
       h.group_by { |facility| facility[:facility_id] }.map do |facility_id, history_rows|
-        { facility_id: facility_id, company_name: history_rows.first[:company_name], solicitation_completed_ats: history_rows.pluck(:solicitation_completed_at) }
-      end
+        { facility_id: facility_id, company_name: history_rows.first[:company_name], solicitation_completed_ats: history_rows.pluck(:solicitation_completed_at).sort.reverse }
+      end.sort_by{ it[:solicitation_completed_ats].first }.reverse
     end
   end
 
@@ -198,6 +198,7 @@ class Conseiller::SolicitationsController < ApplicationController
       .joins(:company, diagnoses: :solicitation, company: :contacts)
       .where(diagnoses: { step: 5 })
       .where('contacts.email IN (?) OR facilities.siret IN (?)', emails, sirets)
+      .order('solicitations.id, contacts.email') # ORDER BY is needed with DISTINCT ON to avoid rows with empty emails.
       .to_a.map{ it.attributes.symbolize_keys }
   end
 
