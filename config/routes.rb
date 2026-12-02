@@ -84,6 +84,7 @@ Rails.application.routes.draw do
         post :prepare_diagnosis
         patch :mark_as_spam
       end
+      resource :qualification, only: :update, module: :solicitations
       collection do
         get :processed, path: 'mises-en-relation'
         get :canceled, path: 'abandonnees'
