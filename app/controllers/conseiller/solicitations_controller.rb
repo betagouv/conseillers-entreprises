@@ -152,7 +152,7 @@ class Conseiller::SolicitationsController < ApplicationController
     # Group the history rows with the related solicitation
     result = history.each_with_object({}) do |history_row, result|
       solicitation_id = solicitations[history_row[:siret]] || solicitations[history_row[:email]]
-      if solicitation_id.present?
+      if solicitation_id.present? && solicitation_id != history_row[:solicitation_id]
         result[solicitation_id] ||= []
         result[solicitation_id] << history_row
       end
@@ -194,7 +194,7 @@ class Conseiller::SolicitationsController < ApplicationController
     return Facility.none if emails.empty? && sirets.empty?
 
     Facility
-      .select("DISTINCT ON (solicitations.id) COALESCE(contacts.email, '') AS email, facilities.siret, facilities.id as facility_id, companies.name AS company_name, solicitations.completed_at AS solicitation_completed_at")
+      .select("DISTINCT ON (solicitations.id) solicitations.id AS solicitation_id, COALESCE(contacts.email, '') AS email, facilities.siret, facilities.id as facility_id, companies.name AS company_name, solicitations.completed_at AS solicitation_completed_at")
       .joins(:company, diagnoses: :solicitation, company: :contacts)
       .where(diagnoses: { step: 5 })
       .where('contacts.email IN (?) OR facilities.siret IN (?)', emails, sirets)
