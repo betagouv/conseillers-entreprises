@@ -15,8 +15,6 @@
 #  phone_number                     :string
 #  prepare_diagnosis_errors_details :jsonb
 #  provenance_detail                :string
-#  qualification_disagreement       :boolean          default(FALSE), not null
-#  qualification_feedback           :text
 #  requested_help_amount            :string
 #  siret                            :string
 #  status                           :integer          default("step_contact")
@@ -26,28 +24,25 @@
 #  cooperation_id                   :bigint(8)
 #  landing_id                       :bigint(8)
 #  landing_subject_id               :bigint(8)
-#  qualification_feedback_user_id   :bigint(8)
 #
 # Indexes
 #
-#  index_solicitations_on_code_region                     (code_region)
-#  index_solicitations_on_cooperation_id                  (cooperation_id)
-#  index_solicitations_on_email                           (email)
-#  index_solicitations_on_landing_id                      (landing_id)
-#  index_solicitations_on_landing_slug                    (landing_slug)
-#  index_solicitations_on_landing_subject_id              (landing_subject_id)
-#  index_solicitations_on_qualification_feedback_user_id  (qualification_feedback_user_id)
-#  index_solicitations_on_siret                           (siret)
-#  index_solicitations_on_status                          (status)
-#  index_solicitations_on_status_and_completed_at         (status,completed_at)
-#  index_solicitations_on_uuid                            (uuid)
+#  index_solicitations_on_code_region              (code_region)
+#  index_solicitations_on_cooperation_id           (cooperation_id)
+#  index_solicitations_on_email                    (email)
+#  index_solicitations_on_landing_id               (landing_id)
+#  index_solicitations_on_landing_slug             (landing_slug)
+#  index_solicitations_on_landing_subject_id       (landing_subject_id)
+#  index_solicitations_on_siret                    (siret)
+#  index_solicitations_on_status                   (status)
+#  index_solicitations_on_status_and_completed_at  (status,completed_at)
+#  index_solicitations_on_uuid                     (uuid)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (cooperation_id => cooperations.id)
 #  fk_rails_...  (landing_id => landings.id)
 #  fk_rails_...  (landing_subject_id => landing_subjects.id)
-#  fk_rails_...  (qualification_feedback_user_id => users.id) ON DELETE => nullify
 #
 
 class Solicitation < ApplicationRecord
