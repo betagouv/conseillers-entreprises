@@ -67,10 +67,10 @@
                   = Solicitation.human_attribute_name(attribute) + ' : '
                   = display_solicitation_attribute(solicitation, attribute)
           .card__meta
-            %ul.fr-badge-group.meta__warnings
+            .fr-badge-group.meta__warnings
               - if facilities_histories[solicitation.id].present?
                 .meta__items
-                  %li.item
+                  .item
                     = t('.needs_historic')
                     %ul
                       - history = facilities_histories[solicitation.id]
