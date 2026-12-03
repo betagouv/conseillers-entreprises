@@ -18,7 +18,30 @@
 #  index_sent_messages_on_to                  (to)
 #
 class SentMessage < ApplicationRecord
+  STATUSES = {
+    unknown: [nil, 'requests', 'delivered', 'loadedByProxy', 'deferred'],
+    ko: %w[invalid blocked error],
+    warning: %w[hardBounces softBounces spam unsubscribed],
+    ok: %w[opened clicks]
+  }
+
+  # Create a scope for each status
+  STATUSES.each do |status, events|
+    scope status, -> { where(last_event: events) }
+  end
+
   validates :message_identifier, uniqueness: true
+
+  def status
+    @status ||= STATUSES
+      .find(-> { :unknown }){ |k, v| v.include?(last_event) }
+      .first
+  end
+
+  def last_event=(event)
+    @status = nil
+    super
+  end
 
   def self.ransackable_attributes(auth_object = nil)
     ["created_at", "id", "last_event", "last_event_at", "message_identifier", "sent_at", "to", "action_name", "updated_at"]
