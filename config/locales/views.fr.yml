@@ -97,31 +97,57 @@ fr:
         select_expert: Expert pour la réatribution des mises en relation
   admin_link: Lien admin
   annuaire:
+    actions_buttons:
+      actions: Actions
+      download_csv: Télécharger CSV
+      download_xls: Télécharger XLSX
+      highlight_last_import: Surligner le dernier import
+      highlight_last_import_stop: Ne plus surligner
+      import: Importer…
+      send_invitations:
+        one: Envoyer une invitation
+        other: Envoyer les %{count} invitations
     antennes:
       index:
         no_antenne: Aucune antenne n’a été trouvé
     file_imports:
       analysis:
-        antenne_not_found: 'Antenne non reconnue : %{name}'
         import_failed: Échec de l’import
         import_failed_with_error: 'Échec de l’import : %{error}'
         no_error: Aucune erreur détectée
-        start_preview: Prévisualier l’import
+        start_preview: Prévisualiser l’import
         title: Analyse du fichier
         unknown_headers:
           one: En-tête non reconnu
           other: En-têtes non reconnus
+      header:
+        file_choice: Choix du fichier
+        subtitle: pour %{name}
+        title:
+          antenne: Import d’antennes
+          user: Import d’utilisateurs
+      import_dialog:
+        action:
+          antenne: Importer un nouveau fichier d’antennes
+          user: Importer un nouveau fichier de conseillers
+        add_a_file: Ajouter un fichier
+        supported_formats: 'Format supporté : csv.'
       preview:
         commit: Réaliser l’import
+        display_filter: Afficher
+        filter:
+          all: Tous les conseillers de l’institution
+          only_imported_users: Seulement les conseillers présents dans le fichier
+          referenced_antennes: Tous les conseillers dans les antennes importées
         title: Prévisualisation
     institutions:
       index:
         no_institution: Aucune institution n’a été trouvé
-        title: Annuaire
+        title: Annuaire des institutions
     search:
       form:
         submit: Chercher
-      free_text_search: Rechercher un ou des conseillers
+      free_text_search: Rechercher une antenne ou un conseiller
     subjects:
       index:
         no_subject: Aucun sujet n’a été trouvé
@@ -132,9 +158,6 @@ fr:
         loading_coverages: Chargement en cours...
         loading_progress: Chargement... %{progress}%
         no_users: Aucun utilisateur n'a été trouvé
-        send_invitations:
-          one: Envoyer une invitation
-          other: Envoyer les %{count} invitations
       lazy_coverage:
         load_coverage: Charger
       send_invitations:
@@ -143,7 +166,8 @@ fr:
           one: Une invitation envoyée
           other: "%{count} invitations envoyées"
       table:
-        expert: "%{expert_name} - %{antenne}"
+        attribute_diff:
+          view_differences: Voir les différences
   annuaire_helper:
     build_user_name_cell:
       antenne_manager: Responsables d’antenne.
@@ -151,7 +175,6 @@ fr:
       not_invited: Invitation pas encore envoyée.
       specific_territories: Équipe avec des territoires spécifiques.
       theme_with_specific_territories: Thème avec des territoires spécifiques.
-      user: "%{user_name} - %{antenne}"
   application:
     footer:
       cookies: Gestion des cookies
@@ -462,7 +485,6 @@ fr:
   contacts:
     needs_historic:
       title_html: Liste des besoins pour %{name} <span class="fr-text--lg">(%{email})</span>
-  download_xls: Télécharger XLSX
   emails:
     not_sent: L’email n’a pu être envoyé
     sent: L’email a été envoyé

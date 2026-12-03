@@ -1,10 +1,11 @@
-<td class="td-header td-header--user">
-  <% if user.persisted? %>
-    <%= build_user_name_cell(user, antenne) %>
-  <% end %>
-  <% errors = @result&.objects&.find{it.id == user.id}&.errors %>
-  <% if errors.present? # can we have errors at this step? %>
-    <%= "LOL" %>
-    <%= errors.full_messages %>
+<%# locals: (user:, preview:, highlighted:) %>
+
+<td class="tr--user annuaire-cell--changes <%= class_names("annuaire-cell--highlighted" => highlighted) %>" data-changes="<%= user.import_change_type %>">
+  <% if user != Annuaire::NO_USER %>
+    <%= build_user_name_cell(user, preview) %>
+
+    <% if user.import_attributes_diff.present? %>
+      <%= render 'annuaire/users/table/attribute_diff', object: user %>
+    <% end %>
   <% end %>
 </td>
