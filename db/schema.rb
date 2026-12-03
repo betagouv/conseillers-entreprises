@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_124658) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -518,6 +518,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.integer "expired_count", default: 0
     t.index ["expert_id"], name: "index_reminders_registers_on_expert_id"
     t.index ["run_number", "expert_id"], name: "index_reminders_registers_on_run_number_and_expert_id", unique: true
+  end
+
+  create_table "sent_messages", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "action_name", null: false
+    t.string "to", null: false
+    t.string "sent_at", null: false
+    t.string "message_identifier", null: false
+    t.string "last_event"
+    t.datetime "last_event_at"
+    t.index ["message_identifier"], name: "index_sent_messages_on_message_identifier", unique: true
+    t.index ["to"], name: "index_sent_messages_on_to"
   end
 
   create_table "shared_satisfactions", force: :cascade do |t|
