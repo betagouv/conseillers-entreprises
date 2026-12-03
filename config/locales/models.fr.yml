@@ -558,6 +558,10 @@ fr:
         label: Entreprise
         query: Requête
         user: Utilisateur
+      sent_message:
+        action_name: Message envoyé
+        message_identifier: Message-ID
+        to: Destinataire
       solicitation:
         code_region: Région
         company_legal_form_code: Forme juridique entreprise
@@ -919,6 +923,9 @@ fr:
       search:
         one: Recherche
         other: Recherches
+      sent_message:
+        one: Message envoyé
+        other: Messages envoyés
       shared_satisfaction:
         one: Le partage de satisfaction
         other: Le partage des satisfactions
