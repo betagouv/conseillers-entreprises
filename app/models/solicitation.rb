@@ -50,6 +50,7 @@ class Solicitation < ApplicationRecord
   include RangeScopes
   include MandatoryAnswers
   extend PrecomputeFlags
+  include EmailStatus
 
   paginates_per 15
 
