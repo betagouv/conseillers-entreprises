@@ -86,4 +86,24 @@ class SentMessage < ApplicationRecord
       Brevo::TransactionalEmailsApi.new(Brevo::ApiClient.new(config))
     end
   end
+
+  class RefreshJob < ApplicationJob
+    queue_as :low_priority
+
+    def perform = SentMessage.refresh
+  end
+
+  ## Cleanup
+  #
+  HISTORY_RANGE = -> { 1.month.ago.. }
+
+  def self.cleanup
+    self.where.not(created_at: HISTORY_RANGE.call).delete_all
+  end
+
+  class Cleanup < ApplicationJob
+    queue_as :low_priority
+
+    def perform = SentMessage.cleanup
+  end
 end
