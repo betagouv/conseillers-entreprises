@@ -344,6 +344,7 @@ Rails.application.routes.draw do
 
   scope module: 'about' do
     resources :temoignages_experts, path: 'temoignages', only: [:index, :show]
+    resources :temoignages_entreprises, path: 'temoignages-entreprises', only: [:index, :show]
   end
 
   scope :stats, module: :stats do
