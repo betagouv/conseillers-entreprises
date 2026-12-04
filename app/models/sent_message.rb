@@ -30,6 +30,12 @@ class SentMessage < ApplicationRecord
     scope status, -> { where(last_event: events) }
   end
 
+  ## Relations
+  # dynamic relations on email; this makes it possibe to write e.g. solicitation.sent_messages
+  %i[contacts users experts solicitations].each do |association|
+    has_many association, primary_key: 'to', foreign_key: 'email', inverse_of: :last_sent_message
+  end
+
   validates :message_identifier, uniqueness: true
 
   def status
