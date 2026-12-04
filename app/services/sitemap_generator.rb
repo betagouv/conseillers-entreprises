@@ -61,6 +61,28 @@ module SitemapGenerator
     end
 
     @content << { temoignages: temoignages_elt }
+
+    temoignages_entreprises_elt = {
+      loc: Rails.application.routes.url_helpers.temoignages_entreprises_url,
+      priority: 0.5,
+      title: I18n.t('about.temoignages_entreprises.title'),
+      href: true,
+      changefreq: 'monthly',
+      level: 1,
+      lastmod: TemoignagesEntreprises.data.values.map(&:publication_date).max.iso8601,
+      elements: TemoignagesEntreprises.data.map do |key, temoignage|
+        { "temoignage_entreprise_#{key}": {
+          loc: Rails.application.routes.url_helpers.temoignages_entreprise_url(key),
+          priority: 0.3,
+          title: temoignage.title,
+          href: true,
+          changefreq: 'yearly',
+          level: 3,
+          lastmod: temoignage.publication_date.iso8601
+        } }
+      end
+    }
+    @content << { temoignages_entreprises: temoignages_entreprises_elt }
   end
 
   def self.create_landing_hash(landing)

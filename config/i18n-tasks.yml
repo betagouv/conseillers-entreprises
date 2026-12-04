@@ -91,6 +91,7 @@ ignore_missing:
 
 ## Consider these keys used:
 ignore_unused:
+  - 'about.temoignages_entreprises.site_themes.*'
   - 'devise.*'
   - 'errors.messages.*'
   - 'activerecord.*'
