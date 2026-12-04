@@ -35,3 +35,19 @@
   aspect-ratio: 1
   max-width: 50%
   margin: 1rem auto 0
+
+$temoignage-card-colors: blue-cumulus, blue-ecume, green-bourgeon, orange-terre-battue, purple-glycine, yellow-tournesol
+
+@each $color in $temoignage-card-colors
+  .temoignage-card--#{$color}
+    --hover: var(--background-alt-#{$color}-hover)
+    --active: var(--background-alt-#{$color}-active)
+    background-color: var(--background-alt-#{$color})
+    border-left: 0.375rem solid var(--border-default-#{$color})
+
+.temoignage-card__quote
+  display: -webkit-box
+  -webkit-box-orient: vertical
+  -webkit-line-clamp: 4
+  line-clamp: 4
+  overflow: hidden

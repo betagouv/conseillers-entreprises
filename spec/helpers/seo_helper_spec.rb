@@ -125,6 +125,56 @@ describe SeoHelper do
     end
   end
 
+  describe '#temoignage_entreprise_article_schema' do
+    subject(:schema) do
+      helper.temoignage_entreprise_article_schema(temoignage: temoignage, action_url: 'http://test.host/aide-entreprise/accueil/demande/tresorerie')
+    end
+
+    let(:temoignage) { TemoignagesEntreprises.data[:'difficultes-financieres-apres-arret-de-travail'] }
+
+    it 'is an Article titled with the business leader question' do
+      expect(schema).to include(
+        '@type': 'Article',
+        headline: 'Comment trouver des interlocuteurs pour faire face à des difficultés financières après un arrêt de travail ?',
+        datePublished: Date.new(2026, 12, 9).in_time_zone.iso8601,
+        inLanguage: 'fr-FR',
+        author: { '@id': "#{helper.root_url}#organization" }
+      )
+      expect(schema[:description]).to start_with('Valérie Supper est sage-femme libérale à Sélestat (Bas-Rhin).')
+    end
+
+    it 'does not nest the quote, which is a review of the service, not of the article' do
+      expect(schema).not_to have_key(:review)
+    end
+
+    it 'exposes the call back action of the page' do
+      expect(schema[:potentialAction]).to eq(
+        '@type': 'CommunicateAction',
+        name: 'Être rappelé pour mon besoin',
+        target: { '@type': 'EntryPoint', urlTemplate: 'http://test.host/aide-entreprise/accueil/demande/tresorerie' }
+      )
+    end
+  end
+
+  describe '#temoignages_entreprises_list_schema' do
+    subject(:schema) { helper.temoignages_entreprises_list_schema(temoignages: TemoignagesEntreprises.data) }
+
+    it 'is an ItemList counting every testimonial' do
+      expect(schema).to include('@type': 'ItemList', numberOfItems: 25)
+    end
+
+    it 'lists each testimonial as an Article pointing to its page' do
+      key = TemoignagesEntreprises.data.keys.first
+      expect(schema[:itemListElement].first).to include('@type': 'ListItem', position: 1)
+      expect(schema[:itemListElement].first[:item]).to include(
+        '@type': 'Article',
+        '@id': "#{helper.temoignages_entreprise_url(key)}#article",
+        url: helper.temoignages_entreprise_url(key),
+        headline: TemoignagesEntreprises.data[key].title
+      )
+    end
+  end
+
   describe '#solicitation_examples_schema' do
     subject(:schema) { helper.solicitation_examples_schema(name: name, description: 'Description', cases: cases) }
 

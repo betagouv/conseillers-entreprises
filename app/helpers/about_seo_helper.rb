@@ -43,6 +43,40 @@ module AboutSeoHelper
                     ))
   end
 
+  def setup_temoignages_entreprises_index_seo(temoignages:)
+    title = t('about.temoignages_entreprises.index.title_long')
+    description = t('about.temoignages_entreprises.index.intro_partners')
+
+    meta(title: title, description: description)
+    add_page_schema(page_schema(
+                      title: title,
+                      description: description,
+                      breadcrumb: true,
+                      main_entity_id: "#{request.original_url}#itemlist"
+                    ))
+    add_page_schema(temoignages_entreprises_list_schema(temoignages: temoignages))
+  end
+
+  def setup_temoignage_entreprise_show_seo(temoignage:, action_url:)
+    title = temoignage.title
+    description = temoignage.presentation.squish
+
+    meta(
+      title: title,
+      description: description,
+      og: { type: 'article', title: title, description: description },
+      article: { published_time: temoignage.publication_date.in_time_zone.iso8601 }
+    )
+    add_page_schema(page_schema(
+                      title: title,
+                      description: description,
+                      breadcrumb: true,
+                      main_entity_id: "#{request.original_url}#article"
+                    ))
+    add_page_schema(temoignage_entreprise_article_schema(temoignage: temoignage, action_url: action_url))
+    add_page_schema(review_schema(author: temoignage.author, content: temoignage.quote.squish))
+  end
+
   def setup_comment_ca_marche_seo_schemas(temoignages:)
     title = t('about.comment_ca_marche.meta_title')
     description = t('about.comment_ca_marche.meta_description')

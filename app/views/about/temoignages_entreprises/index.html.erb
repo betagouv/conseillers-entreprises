@@ -1,0 +1,52 @@
+<% setup_temoignages_entreprises_index_seo(temoignages: @all_temoignages) %>
+<div class="fr-container fr-py-7w fr-mt-3v">
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-8">
+      <h1 class="fr-h2"><%= t('.title_long') %></h1>
+      <p class="fr-text--lead"><%= t('.intro_partners') %></p>
+      <p><%= t('.intro_subjects') %></p>
+    </div>
+    <div class="fr-col-12 fr-col-md-4 landing-header__picture">
+      <%= header_picture_tag("temoignages") %>
+    </div>
+  </div>
+</div>
+<%= render 'pages/breadcrumbs', title: t('about.temoignages_entreprises.title') %>
+<section class="fr-container fr-my-7w" aria-labelledby="temoignages-entreprises-list-title">
+  <h2 id="temoignages-entreprises-list-title"><%= t('.list_title') %></h2>
+  <p><%= t('.list_subtitle') %></p>
+  <nav aria-label="<%= t('.filters_label') %>">
+    <ul class="fr-tags-group fr-mb-4w">
+      <li>
+        <%= link_to t('.filter_all', count: @all_temoignages.size), temoignages_entreprises_path(anchor: 'temoignages-entreprises-list-title'),
+                    class: class_names('fr-tag', 'fr-tag--icon-left fr-icon-check-line' => @sujet.nil?), aria: { current: ('page' if @sujet.nil?) } %>
+      </li>
+      <% @site_themes.each do |site_theme, count| %>
+        <li>
+          <%= link_to "#{t("about.temoignages_entreprises.site_themes.#{site_theme}")} (#{count})", temoignages_entreprises_path(sujet: site_theme, anchor: 'temoignages-entreprises-list-title'),
+                      class: class_names('fr-tag', 'fr-tag--icon-left fr-icon-check-line' => @sujet == site_theme), aria: { current: ('page' if @sujet == site_theme) } %>
+        </li>
+      <% end %>
+    </ul>
+  </nav>
+  <ul class="fr-grid-row fr-grid-row--gutters fr-raw-list">
+    <% @temoignages.each do |key, temoignage| %>
+      <li class="fr-col-12 fr-col-md-6">
+        <article class="fr-card fr-card--sm fr-enlarge-link temoignage-card--<%= temoignage.color %>">
+          <div class="fr-card__body">
+            <div class="fr-card__content">
+              <h3 class="fr-card__title">
+                <%= link_to temoignage.author, temoignages_entreprise_path(key) %>
+              </h3>
+              <p class="fr-card__desc"><%= temoignage.need %></p>
+              <div class="fr-card__start">
+                <p class="fr-badge fr-badge--sm fr-badge--no-icon fr-badge--<%= temoignage.color %>"><%= temoignage.theme_label %></p>
+                <blockquote class="temoignage-card__quote fr-text--lg fr-mt-3v fr-mb-2w"><%= temoignage.quote %></blockquote>
+              </div>
+            </div>
+          </div>
+        </article>
+      </li>
+    <% end %>
+  </ul>
+</section>
