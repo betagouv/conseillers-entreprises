@@ -19,7 +19,7 @@
 #
 class SentMessage < ApplicationRecord
   STATUSES = {
-    unknown: [nil, 'requests', 'delivered', 'loadedByProxy', 'deferred'],
+    unknown: [nil, '', 'requests', 'delivered', 'loadedByProxy', 'deferred'],
     ko: %w[invalid blocked error],
     warning: %w[hardBounces softBounces spam unsubscribed],
     ok: %w[opened clicks]
@@ -49,5 +49,41 @@ class SentMessage < ApplicationRecord
 
   def self.ransackable_associations(auth_object = nil)
     ["contacts", "users", "experts"]
+  end
+
+  ## Refresh from Brevo
+  #
+  def self.refresh
+    # Note: the Brevo API returns the last 2500 events by default.
+    # If we were to send more than 2500 emails in 5 minutes (cf refresh_sent_messages in clockwork.rb)
+    # we would miss some events.
+    # The alternative would be use the :pagination param, or to increase :limit. 2500 seems large enough for now.
+    report = brevo_api.get_email_event_report(days: 1, sort: 'desc')
+    events = report.events.map{ |event| [event.message_id, event.event, event.date] }
+
+    self.update_events(events)
+  end
+
+  def self.update_events(events)
+    return if events.empty?
+
+    values = events.map{ |event| sanitize_sql(["(?,?,?)", *event]) }
+    SentMessage.update_all(<<~SQLFRAGMENT.squish
+      last_event = events.event,
+      last_event_at = events.date::timestamp with time zone,
+      updated_at = CURRENT_TIMESTAMP
+      FROM ( VALUES #{values.join(',')}) AS events (message_identifier, event, date)
+      WHERE	sent_messages.message_identifier = events.message_identifier
+    SQLFRAGMENT
+                          )
+  end
+
+  def self.brevo_api
+    @brevo_api ||= begin
+      config = Brevo::Configuration.new
+      config.api_key['api-key'] = ENV['BREVO_API_KEY']
+      config.debugging = true
+      Brevo::TransactionalEmailsApi.new(Brevo::ApiClient.new(config))
+    end
   end
 end
