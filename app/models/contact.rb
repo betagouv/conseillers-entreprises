@@ -22,6 +22,7 @@
 
 class Contact < ApplicationRecord
   include PersonConcern
+  include EmailStatus
 
   ## Associations
   #

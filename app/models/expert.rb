@@ -25,6 +25,7 @@
 
 class Expert < ApplicationRecord
   include PersonConcern
+  include EmailStatus
   include InvolvementConcern
   include SoftDeletable
   include WithTerritorialZones
