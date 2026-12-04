@@ -3,6 +3,10 @@ require './config/boot'
 require './config/environment'
 
 module Clockwork
+  every(5.minutes, 'refresh_sent_messages') do
+    SentMessage.cleanup
+    SentMessage.refresh
+  end
   every(1.week, 'send_experts_reminders', at: 'Tuesday 9:00', tz: 'UTC') do
     SendExpertsRemindersJob.perform_later
   end
