@@ -41,4 +41,27 @@ RSpec.describe SentMessage do
       end
     end
   end
+
+  describe '#update_events' do
+    let!(:message1) { create(:sent_message, message_identifier: '1@preexisting', last_event: 'delivered') }
+    let!(:message2) { create(:sent_message, message_identifier: '2@preexisting', last_event: 'requests') }
+    let!(:message3) { create(:sent_message, message_identifier: '3@preexisting', last_event: 'delivered') }
+
+    let(:events) do
+      [
+        [message1.message_identifier, 'opened', Time.zone.now],
+        [message2.message_identifier, 'blocked', Time.zone.now],
+        ['some_other@unknown', 'delivered', Time.zone.now],
+      ]
+    end
+
+    before { described_class.update_events(events) }
+
+    it do
+      expect(message1.reload.last_event).to eq 'opened'
+      expect(message2.reload.last_event).to eq 'blocked'
+      expect(message3.reload.last_event).to eq 'delivered'
+      expect(described_class.exists?(message_identifier: 'some_other@unknown')).to be false
+    end
+  end
 end
