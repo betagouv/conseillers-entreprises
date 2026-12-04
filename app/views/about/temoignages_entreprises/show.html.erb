@@ -1,0 +1,75 @@
+<% setup_temoignage_entreprise_show_seo(temoignage: @temoignage, action_url: new_solicitation_url(landing_slug: @temoignage.landing, landing_subject_slug: @temoignage.landing_subject)) %>
+<%= render 'pages/breadcrumbs', title: @temoignage.title, parent: { name: t('about.temoignages_entreprises.title'), url: temoignages_entreprises_url } %>
+
+<article class="fr-container fr-py-7w">
+  <div class="fr-grid-row fr-grid-row--center">
+    <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+      <h1><%= @temoignage.title %></h1>
+      <p class="fr-badge fr-badge--no-icon fr-badge--<%= @temoignage.color %> fr-mb-1w"><%= @temoignage.theme_label %></p>
+      <p class="fr-text--sm fr-mb-3w"><%= t('.published_on', date: l(@temoignage.publication_date, format: :long)) %></p>
+      <% @temoignage.presentation.split("\n\n").each do |paragraph| %>
+        <p><%= paragraph %></p>
+      <% end %>
+
+      <h2 class="fr-mt-6w"><%= t('.quote_title') %></h2>
+      <figure class="fr-quote">
+        <blockquote>
+          <% @temoignage.quote.split("\n\n").each do |paragraph| %>
+            <p class="fr-text--lg"><%= paragraph %></p>
+          <% end %>
+        </blockquote>
+        <figcaption>
+          <p class="fr-quote__author"><%= @temoignage.author %></p>
+        </figcaption>
+      </figure>
+
+      <h2 id="essentials-title" class="fr-mt-6w"><%= t('.essentials_title') %></h2>
+      <div class="fr-table fr-table--no-caption fr-mb-1w">
+        <div class="fr-table__wrapper">
+          <div class="fr-table__container">
+            <div class="fr-table__content">
+              <table aria-labelledby="essentials-title">
+                <tbody>
+                  <% @temoignage.essentials.each do |essential| %>
+                    <tr>
+                      <th scope="row" class="fr-cell--multiline"><%= essential[:label] %></th>
+                      <td class="fr-cell--multiline">
+                        <% if essential[:items].present? %>
+                          <ul>
+                            <% essential[:items].each do |item| %>
+                              <li><%= item %></li>
+                            <% end %>
+                          </ul>
+                        <% else %>
+                          <%= essential[:text] %>
+                        <% end %>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% if @temoignage.note.present? %>
+        <p class="fr-text--xs fr-icon-information-line"><%= @temoignage.note %></p>
+      <% end %>
+
+      <div class="fr-callout fr-icon-chat-3-line fr-mt-6w">
+        <h2 class="fr-callout__title"><%= @temoignage.cta_title %></h2>
+        <p class="fr-callout__text"><%= @temoignage.cta_text %></p>
+        <%= link_to t('.cta_button'), @new_solicitation_path, class: 'fr-btn fr-mt-2w', data: { turbo: false } %>
+      </div>
+
+      <% if @related.any? %>
+        <h2 class="fr-mt-6w"><%= @temoignage.related_title %></h2>
+        <ul>
+          <% @related.each do |key, temoignage| %>
+            <li><%= link_to temoignage.author, temoignages_entreprise_path(key) %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  </div>
+</article>

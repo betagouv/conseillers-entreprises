@@ -25,6 +25,32 @@ fr:
       title: Mentions légales
     temoignage:
       temoignage_alt: Photo de %{author}
+    temoignages_entreprises:
+      index:
+        filter_all: Tous (%{count})
+        filters_label: Filtrer par sujet
+        intro_partners: Ils ont exprimé leur besoin une seule fois et ont été rappelés par les conseillers compétents près de chez eux (ADIE, Banque de France, Chambre de Commerce et d’Industrie, Chambre de Métiers et de l’Artisanat, DGFIP, France Travail Pro, opérateurs de compétences, URSSAF, …). Ces conseillers se sont coordonnés pour mettre en commun leur expertise et apporter collectivement une réponse.
+        intro_subjects: 'Découvrez les avis et témoignages de chefs d’entreprise qui ont déjà fait appel au service sur différents sujets : Financement, difficultés, recrutement, droit du travail, développement commercial, transition écologique, numérique, transmission d''entreprise…'
+        list_subtitle: Des situations concrètes, des réponses adaptées et un accompagnement par les partenaires publics.
+        list_title: Les témoignages des dirigeants
+        title_long: 'Ces chefs d’entreprises ont utilisé le Service Public Conseillers entreprises : découvrez leurs avis et témoignages'
+      show:
+        cta_button: Être rappelé pour mon besoin
+        essentials_title: L’essentiel de cette demande
+        published_on: Publié le %{date}
+        quote_title: Son témoignage
+      site_themes:
+        cession-reprise: Transmission d’entreprise
+        contactez-nous: Statut et formalités
+        developpement-commercial: Développement commercial
+        droit-du-travail: Droit du travail
+        entreprise-en-difficulte: Difficultés financières
+        environnement-transition-ecologique: Transition écologique
+        financement-projets: Financement et fiscalité
+        internet-web: Numérique et innovation
+        recrutement-formation: Recrutement et formation
+        sante-securite-travail: Santé et sécurité au travail
+      title: Témoignages d’entreprises
     temoignages_experts:
       index:
         subtitle: Découvrez comment les conseillers partenaires du service peuvent vous accompagner selon votre problématique. Partout en France, pour un projet ou une difficulté, nous mobilisons des conseillers engagés à vos côtés.

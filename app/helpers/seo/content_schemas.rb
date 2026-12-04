@@ -162,6 +162,54 @@ module Seo
       schema
     end
 
+    # Témoignage de dirigeant : un Article publié par l'organisation. La citation est un avis du service,
+    # émis à part avec `review_schema` (un `review` imbriqué désignerait l'article comme objet de l'avis).
+    def temoignage_entreprise_article_schema(temoignage:, action_url:)
+      page_url = request.original_url
+      {
+        '@type': "Article",
+        '@id': "#{page_url}#article",
+        headline: temoignage.title,
+        description: temoignage.presentation.squish,
+        datePublished: temoignage.publication_date.in_time_zone.iso8601,
+        inLanguage: "fr-FR",
+        author: { '@id': "#{root_url}#organization" },
+        publisher: { '@id': "#{root_url}#organization" },
+        about: { '@id': "#{root_url}#service" },
+        isPartOf: { '@id': "#{page_url}#webpage" },
+        mainEntityOfPage: { '@id': "#{page_url}#webpage" },
+        potentialAction: {
+          '@type': "CommunicateAction",
+          name: t('about.temoignages_entreprises.show.cta_button'),
+          target: { '@type': "EntryPoint", urlTemplate: action_url }
+        }
+      }
+    end
+
+    def temoignages_entreprises_list_schema(temoignages:)
+      {
+        '@type': "ItemList",
+        '@id': "#{request.original_url}#itemlist",
+        numberOfItems: temoignages.size,
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
+        itemListElement: temoignages.map.with_index do |(key, temoignage), index|
+          page_url = temoignages_entreprise_url(key)
+          {
+            '@type': "ListItem",
+            position: index + 1,
+            item: {
+              '@type': "Article",
+              '@id': "#{page_url}#article",
+              headline: temoignage.title,
+              url: page_url,
+              datePublished: temoignage.publication_date.in_time_zone.iso8601,
+              author: { '@id': "#{root_url}#organization" }
+            }
+          }
+        end
+      }
+    end
+
     # Liste des témoignages (page index) : un ItemList dont chaque élément est un Article
     # résumé. Les items partagent le même `@id` (`...#article`) que le nœud complet de la
     # page de détail, pour que les moteurs fusionnent les deux en une seule entité.
