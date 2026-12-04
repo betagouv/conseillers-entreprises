@@ -64,4 +64,17 @@ RSpec.describe SentMessage do
       expect(described_class.exists?(message_identifier: 'some_other@unknown')).to be false
     end
   end
+
+  describe '#cleanup' do
+    let!(:message1) { create(:sent_message, created_at: 2.months.ago) }
+    let!(:message2) { create(:sent_message, created_at: 1.week.ago) }
+    let!(:message3) { create(:sent_message, created_at: Time.zone.now) }
+
+    it do
+      expect { described_class.cleanup }.to change(described_class, :count).by(-1)
+      expect { message1.reload }.to raise_error(ActiveRecord::RecordNotFound)
+      expect { message2.reload }.not_to raise_error(ActiveRecord::RecordNotFound)
+      expect { message3.reload }.not_to raise_error(ActiveRecord::RecordNotFound)
+    end
+  end
 end
