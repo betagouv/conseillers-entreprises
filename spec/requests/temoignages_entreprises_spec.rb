@@ -55,7 +55,7 @@ describe 'Témoignages d’entreprises' do
     end
 
     it 'shows on each card the subject in the theme colour, then the quote, and the need' do
-      expect(page).to have_css('.temoignage-card--purple-glycine .fr-card__start > .fr-badge--purple-glycine:first-child + blockquote',
+      expect(page).to have_css('.temoignage-card--pink-macaron .fr-card__start > .fr-badge--pink-macaron:first-child + blockquote',
                                text: '« Merci au service. »', count: 2)
       expect(page).to have_css('.temoignage-card--blue-cumulus .fr-badge--blue-cumulus', count: 1)
       expect(page).to have_css('.fr-card__desc', text: 'Difficultés après un arrêt de travail')

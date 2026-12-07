@@ -1,15 +1,14 @@
 module TemoignagesEntreprises
   COLORS = {
-    'cession-reprise' => 'blue-cumulus',
+    'cession-reprise' => 'brown-caramel',
     'contactez-nous' => 'blue-cumulus',
     'developpement-commercial' => 'yellow-tournesol',
     'droit-du-travail' => 'purple-glycine',
-    'entreprise-en-difficulte' => 'blue-ecume',
     'environnement-transition-ecologique' => 'green-bourgeon',
     'financement-projets' => 'blue-ecume',
     'internet-web' => 'orange-terre-battue',
-    'recrutement-formation' => 'purple-glycine',
-    'sante-securite-travail' => 'purple-glycine'
+    'recrutement-formation' => 'pink-macaron',
+    'sante-securite-travail' => 'pink-tuile'
   }.freeze
 
   Temoignage = Data.define(:title, :theme_label, :site_theme, :landing, :landing_subject, :publication_date,
