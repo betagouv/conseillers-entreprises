@@ -36,6 +36,18 @@ RSpec.describe NafCode do
       it{ is_expected.to eq 'JZ' }
     end
 
+    context 'code starting with zero' do
+      let(:naf_code) { '0111Z' }
+
+      it{ is_expected.to eq 'AZ' }
+    end
+
+    context 'unknown code' do
+      let(:naf_code) { '0000Z' }
+
+      it{ is_expected.to eq 'Code non trouvé' }
+    end
+
     context 'nil code' do
       let(:naf_code) { nil }
 
@@ -56,6 +68,12 @@ RSpec.describe NafCode do
       let(:nafa_code) { '0162ZP' }
 
       it{ is_expected.to eq 'Maréchalerie' }
+    end
+
+    context 'unknown code' do
+      let(:nafa_code) { '9999ZZ' }
+
+      it{ is_expected.to eq 'Code non trouvé' }
     end
 
     context 'nil code' do

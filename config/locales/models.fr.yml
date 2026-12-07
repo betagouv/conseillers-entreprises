@@ -1405,6 +1405,8 @@ fr:
         notice: "%{resource_name} a été supprimé avec succès"
       update:
         notice: "%{resource_name} a été mis à jour avec succès"
+  naf_libelle:
+    code_not_found: Code non trouvé
   no_data: Données manquantes
   password:
     missing_complexity_elements: 'Il manque au mot de passe %{count} des éléments suivants : %{elements}'

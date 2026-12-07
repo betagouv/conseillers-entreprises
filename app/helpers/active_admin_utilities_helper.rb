@@ -1,7 +1,7 @@
 module ActiveAdminUtilitiesHelper
   # Helpers pour ActiveAdmin
   def naf_a10_collection
-    I18n.t('naf_libelle_a10').map{ |n| [n.last, n.first] }
+    NafCode.a10_libelles.map{ |code, libelle| [libelle, code] }
   end
 
   def simple_effectif_collection
