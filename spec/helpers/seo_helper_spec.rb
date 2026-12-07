@@ -127,20 +127,20 @@ describe SeoHelper do
 
   describe '#temoignage_entreprise_article_schema' do
     subject(:schema) do
-      helper.temoignage_entreprise_article_schema(temoignage: temoignage, action_url: 'http://test.host/aide-entreprise/accueil/demande/tresorerie')
+      helper.temoignage_entreprise_article_schema(temoignage: temoignage, action_url: 'http://test.host/aide-entreprise/accueil/demande/se-former-en-tant-que-dirigeant-e')
     end
 
-    let(:temoignage) { TemoignagesEntreprises.data[:'difficultes-financieres-apres-arret-de-travail'] }
+    let(:temoignage) { TemoignagesEntreprises.data[:'credit-impot-formation-dirigeants'] }
 
     it 'is an Article titled with the business leader question' do
       expect(schema).to include(
         '@type': 'Article',
-        headline: 'Comment trouver des interlocuteurs pour faire face à des difficultés financières après un arrêt de travail ?',
+        headline: "Comment fonctionne le crédit d'impôt pour la formation des dirigeants d'entreprise ?",
         datePublished: Date.new(2026, 12, 9).in_time_zone.iso8601,
         inLanguage: 'fr-FR',
         author: { '@id': "#{helper.root_url}#organization" }
       )
-      expect(schema[:description]).to start_with('Valérie Supper est sage-femme libérale à Sélestat (Bas-Rhin).')
+      expect(schema[:description]).to start_with('Gaël Desprez dirige une entreprise spécialisée')
     end
 
     it 'does not nest the quote, which is a review of the service, not of the article' do
@@ -151,7 +151,7 @@ describe SeoHelper do
       expect(schema[:potentialAction]).to eq(
         '@type': 'CommunicateAction',
         name: 'Être rappelé pour mon besoin',
-        target: { '@type': 'EntryPoint', urlTemplate: 'http://test.host/aide-entreprise/accueil/demande/tresorerie' }
+        target: { '@type': 'EntryPoint', urlTemplate: 'http://test.host/aide-entreprise/accueil/demande/se-former-en-tant-que-dirigeant-e' }
       )
     end
   end
@@ -160,7 +160,7 @@ describe SeoHelper do
     subject(:schema) { helper.temoignages_entreprises_list_schema(temoignages: TemoignagesEntreprises.data) }
 
     it 'is an ItemList counting every testimonial' do
-      expect(schema).to include('@type': 'ItemList', numberOfItems: 25)
+      expect(schema).to include('@type': 'ItemList', numberOfItems: TemoignagesEntreprises.data.size)
     end
 
     it 'lists each testimonial as an Article pointing to its page' do
