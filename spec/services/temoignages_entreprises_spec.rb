@@ -35,6 +35,13 @@ describe TemoignagesEntreprises do
         expect(card_styles).to include(temoignage.color), "#{key} has no card style for #{temoignage.color}"
       end
     end
+
+    it 'gives each subject its own colour, green being kept for the ecological transition' do
+      colors = described_class::COLORS
+
+      expect(colors.values).to eq colors.values.uniq
+      expect(colors.select { |_site_theme, color| color.start_with?('green') }.keys).to eq ['environnement-transition-ecologique']
+    end
   end
 
   describe '.related' do
