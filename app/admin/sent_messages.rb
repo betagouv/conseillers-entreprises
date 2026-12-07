@@ -32,4 +32,17 @@ ActiveAdmin.register SentMessage do
   filter :last_event_at
 
   permit_params :action_name, :to, :sent_at, :message_identifier, :last_event, :last_event_at
+
+  action_item :refresh_events, only: :index do
+    link_to t("active_admin.sent_messages.refresh"), refresh_events_admin_sent_messages_path, method: :post
+  end
+
+  ## Actions
+  #
+  collection_action :refresh_events, method: :post do
+    SentMessage.refresh
+
+    flash.notice = t('active_admin.sent_messages.refreshed')
+    redirect_back_or_to admin_root_path
+  end
 end

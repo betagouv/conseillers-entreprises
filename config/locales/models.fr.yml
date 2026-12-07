@@ -159,6 +159,9 @@ fr:
       without_subjects: Sans compétence
       without_territorial_zones: Sans zone d'intervention
       without_users: Sans utilisateur
+    sent_messages:
+      refresh: Récupérer les derniers évènements Brevo
+      refreshed: Évènements Brevo récupérés
     solicitations:
       batch_delete: Supprimer
       delete: Supprimer la sollicitation
