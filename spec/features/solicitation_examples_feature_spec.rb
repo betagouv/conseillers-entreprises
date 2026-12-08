@@ -8,7 +8,7 @@ describe 'Solicitation examples below the form' do
   before { visit "/aide-entreprise/#{landing.slug}/demande/#{landing_subject.slug}" }
 
   def page_schemas
-    page.all('script[type="application/ld+json"]', visible: false)
+    page.all('script[type="application/ld+json"]', visible: :hidden)
       .flat_map { |script| JSON.parse(script.native.text).fetch('@graph', []) }
   end
 

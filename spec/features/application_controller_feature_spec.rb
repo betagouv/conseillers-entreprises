@@ -84,25 +84,25 @@ describe 'ApplicationController specific features' do
     context 'first connexion' do
       let(:user) { create :user, password: password, password_confirmation: password, sign_in_count: 0 }
 
-      it('redirects to tutorial page') { expect(current_url).to eq tutoriels_url }
+      it('redirects to tutorial page') { expect(page).to have_current_path tutoriels_url }
     end
 
     context 'already connected' do
       let(:user) { create :user, :with_expert, password: password, password_confirmation: password, sign_in_count: 1 }
 
-      it('redirects to needs quo page') { expect(current_url).to eq quo_active_needs_url }
+      it('redirects to needs quo page') { expect(page).to have_current_path quo_active_needs_url }
     end
 
     context 'antenne manager connection' do
       let(:user) { create :user, :manager, password: password, password_confirmation: password, sign_in_count: 1 }
 
-      it('redirects to reports page') { expect(current_url).to eq quo_active_manager_needs_url }
+      it('redirects to reports page') { expect(page).to have_current_path quo_active_manager_needs_url }
     end
 
     context 'admin manager connection' do
       let(:user) { create :user, :admin, password: password, password_confirmation: password, sign_in_count: 1 }
 
-      it('redirects to conseiller solicitations page') { expect(current_url).to eq conseiller_solicitations_url }
+      it('redirects to conseiller solicitations page') { expect(page).to have_current_path conseiller_solicitations_url }
     end
   end
 end
