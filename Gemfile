@@ -29,7 +29,7 @@ gem 'sidekiq-failures'
 # Improving models
 gem 'devise'
 gem 'devise-async'
-gem 'devise_invitable'
+gem 'devise_invitable', '~> 2.0' # See https://github.com/betagouv/conseillers-entreprises/issues/4843
 gem 'user_impersonate2', require: 'user_impersonate'
 gem 'pundit'
 gem 'auto_strip_attributes'
