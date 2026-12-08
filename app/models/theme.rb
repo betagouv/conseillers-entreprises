@@ -82,6 +82,10 @@ class Theme < ApplicationRecord
     ["created_at", "id", "id_value", "interview_sort_order", "label", "updated_at"]
   end
 
+  def self.ransackable_associations(auth_object = nil)
+    ["advisors", "antennes", "cooperation_themes", "cooperations", "diagnoses", "experts", "experts_subjects", "institutions", "institutions_subjects", "landing_subjects", "landing_themes", "matches", "needs", "subjects", "territorial_zones"]
+  end
+
   private
 
   def refresh_subjects_slugs
