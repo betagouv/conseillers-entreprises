@@ -93,7 +93,7 @@ gem 'rorvswild'
 gem 'rack-timeout'
 
 group :test do
-  gem 'capybara', git: 'git@github.com:teamcapybara/capybara.git', ref: 'refs/pull/2868/head' # until https://github.com/teamcapybara/capybara/issues/2865 is fixed
+  gem "capybara", github: "teamcapybara/capybara", ref: "0a1a87bbcee0b1380e3aa547cabc062e35946fdb" # until a new version is released fixing https://github.com/teamcapybara/capybara/issues/2865 is fixed
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
   gem 'shoulda-matchers'
