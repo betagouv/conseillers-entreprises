@@ -35,7 +35,7 @@ describe 'the signin process' do
       end
 
       expect(page.html).not_to include 'Mes besoins'
-      expect(current_url).to eq new_user_session_url
+      expect(page).to have_current_path new_user_session_url
     end
   end
 end
