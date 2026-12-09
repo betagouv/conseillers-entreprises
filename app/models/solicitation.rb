@@ -589,7 +589,7 @@ class Solicitation < ApplicationRecord
     if Rails.env.development? && ENV['DEVELOPMENT_PREFILL_SOLICITATION_FORM'].to_b
       record.assign_attributes(
         description: 'Ceci est un test',
-        siret: '200 054 948 00019',
+        siret: '130 009 186 00011',
         full_name: 'Marie Dupont',
         phone_number: '01 23 46 78 90',
         email: 'marie.dupont@exemple.fr'
