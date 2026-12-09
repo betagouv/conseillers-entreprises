@@ -4,8 +4,7 @@
       %h3.fr-text--lead.fr-m-0= expert.antenne
       %p.fr-text--sm.bold.fr-m-0
         = expert.full_name
-        - if expert.users.any?{ |user| user.invitation_not_accepted? }
-          %span.picto.ri-mail-forbid-line{ 'aria-hidden': 'true', title: t('.invitation_not_accepted') }
+        = invitation_not_accepted_tag(expert.users)
       %p.fr-text--sm.fr-m-0= expert.job
       - if main_user_absent?(expert)
         %p.fr-badge.fr-badge--warning= t('attributes.absent_until', date: I18n.l(expert.users.first.absence_end_at, format: :sentence))

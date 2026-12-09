@@ -54,4 +54,10 @@ module ApplicationHelper
   def i18n_stimulus_values(controller, scope)
     I18n.t(scope).transform_keys { |key| "data-#{controller.dasherize}-#{key.to_s.dasherize}-value" }
   end
+
+  def invitation_not_accepted_tag(users)
+    return if Array(users).none?(&:invitation_not_accepted?)
+
+    tag.sup class: 'picto ri-mail-add-line', 'aria-hidden': 'true', title: t('helpers.invitation_not_accepted')
+  end
 end
