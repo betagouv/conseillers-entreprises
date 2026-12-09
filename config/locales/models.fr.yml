@@ -585,6 +585,11 @@ fr:
         ok: "✓"
         unknown: "?"
         warning: "⚠"
+      sent_message/statuses/long:
+        ko: Message bloqué ou en erreur.
+        ok: Message transmis avec certitude.
+        unknown: Transmission en cours.
+        warning: Problème potentiel de transmission. Il est possible, voire probable, que le destinataire ne l’ait pas lu.
       solicitation:
         code_region: Région
         company_legal_form_code: Forme juridique entreprise

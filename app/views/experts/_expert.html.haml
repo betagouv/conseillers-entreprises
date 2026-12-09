@@ -24,6 +24,7 @@
               %span.break-word
                 = expert.email
                 = invitation_not_accepted_tag(expert.users)
+                = email_status_tag(expert)
           - if main_user_absent?(expert)
             %li
               %p.fr-badge.fr-badge--warning= t('attributes.absent_until', date: I18n.l(expert.users.first.absence_end_at, format: :sentence))
@@ -47,6 +48,7 @@
               %span.picto.ri-mail-fill{ 'aria-hidden': 'true' }
               %span.break-word
                 = manager.email
+                = email_status_tag(manager)
       .fr-grid-row
         .fr-col-7
           .fr-accordion__title

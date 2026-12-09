@@ -23,6 +23,7 @@
                   %span.picto.ri-mail-line{ 'aria-hidden': 'true' }
                   %span.break-word
                     = @expert.email
+                    = email_status_tag(@expert)
             .fr-col-md-8
               %div{ id: "display-feedbacks-#{@expert.id}" }
                 = render partial: 'feedbacks/feedback', collection: @expert.reminder_feedbacks.order(:created_at)
