@@ -31,6 +31,7 @@
                       %span.picto.ri-mail-fill{ 'aria-hidden': 'true' }
                       .break-word
                         = manager.email
+                        = email_status_tag(manager)
                     %li
                       %span.picto.ri-phone-fill{ 'aria-hidden': 'true' }
                       = link_to(manager.phone_number, "tel:#{manager.phone_number}")

@@ -7,6 +7,7 @@
         .col-expert-name
           %button.fr-tag.fr-icon-information-line.fr-tag--icon-left.custom-modal-tag.custom-modal-tag--blue.fr-mr-2v{ 'aria-controls': "modal-expert-#{match.expert.id}", 'data-fr-opened': 'false', title: t('application.modal.see_expert_coordinates') }
             = match.expert.full_name
+            = email_status_tag(match.expert, link: false)
           = " - " + match.expert.antenne.name
         - if main_user_absent?(match.expert) && policy(match.expert).show_absence?
           %p.fr-badge.fr-badge--warning= t('attributes.absent_until', date: I18n.l(match.expert.users.first.absence_end_at, format: :sentence))
