@@ -82,6 +82,8 @@ module SolicitationHelper
       link_to solicitation.send(attribute), partner_url, title: "#{to_new_window_title(t('needs.show.origin_source_title'))}", target: '_blank', rel: 'noopener', data: { turbo: false }
     elsif attribute == :siret
       link_to(solicitation.normalized_siret, show_with_siret_companies_path(solicitation.siret), data: { turbo: false })
+    elsif attribute == :email
+      safe_join([solicitation.email, email_status_tag(solicitation)])
     else
       solicitation.send(attribute)
     end
