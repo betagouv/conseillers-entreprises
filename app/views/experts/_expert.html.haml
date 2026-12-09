@@ -2,8 +2,6 @@
   .card__header{ class: "#{expert_card_class(controller, expert)}" }
     %h2.fr-h4.fr-card__title
       = link_to expert.full_name.presence, quo_active_reminders_expert_path(expert), class: 'fr-card__link'
-      - if expert.users.any?(&:invitation_not_accepted?)
-        %span.fr-h6.picto.ri-mail-forbid-line{ 'aria-hidden': 'true', title: t('conseiller.diagnoses.steps.expert_content.invitation_not_accepted') }
     .fr-grid-row
       .fr-col-7.fr-pb-2v
         %ul.list-unstyled.card-expert__list
@@ -25,6 +23,7 @@
               %span.picto.ri-mail-line{ 'aria-hidden': 'true' }
               %span.break-word
                 = expert.email
+                = invitation_not_accepted_tag(expert.users)
           - if main_user_absent?(expert)
             %li
               %p.fr-badge.fr-badge--warning= t('attributes.absent_until', date: I18n.l(expert.users.first.absence_end_at, format: :sentence))
