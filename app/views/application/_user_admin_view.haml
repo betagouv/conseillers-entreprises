@@ -16,4 +16,5 @@
     - if user.email.present?
       %li
         %span.picto.ri-mail-line{ 'aria-hidden': 'true' }
-        = mail_to user.email, user.email, class: 'fr-link fr-text--sm'
+        %span.break-word.fr-text--sm
+          = user.email

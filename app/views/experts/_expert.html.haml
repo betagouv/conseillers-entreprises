@@ -23,7 +23,8 @@
           - if expert.email.present?
             %li
               %span.picto.ri-mail-line{ 'aria-hidden': 'true' }
-              = mail_to expert.email, expert.email, class: 'break-word'
+              %span.break-word
+                = expert.email
           - if main_user_absent?(expert)
             %li
               %p.fr-badge.fr-badge--warning= t('attributes.absent_until', date: I18n.l(expert.users.first.absence_end_at, format: :sentence))
@@ -45,7 +46,8 @@
                 = link_to(manager.phone_number, "tel:#{manager.phone_number}")
             %li
               %span.picto.ri-mail-fill{ 'aria-hidden': 'true' }
-              = mail_to manager.email, manager.email, class: 'break-word'
+              %span.break-word
+                = manager.email
       .fr-grid-row
         .fr-col-7
           .fr-accordion__title
