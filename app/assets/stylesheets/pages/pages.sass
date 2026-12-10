@@ -40,9 +40,7 @@ $temoignage-card-colors: blue-cumulus, blue-ecume, brown-caramel, green-bourgeon
 
 @each $color in $temoignage-card-colors
   .temoignage-card--#{$color}
-    --hover: var(--background-alt-#{$color}-hover)
-    --active: var(--background-alt-#{$color}-active)
-    background-color: var(--background-alt-#{$color})
+    --border-default-grey: var(--border-default-#{$color})
     border-left: 0.375rem solid var(--border-default-#{$color})
 
 .temoignage-card__quote
