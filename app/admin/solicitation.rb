@@ -90,7 +90,7 @@ ActiveAdmin.register Solicitation do
         admin_attr(s, :institution)
       end
     end
-    column t("activerecord.attributes.solicitation.qualified_short"), sortable: false do |s|
+    column t("activerecord.attributes.solicitation.qualified_short"), sortable: "qualifications.qualified" do |s|
       if s.qualification.present?
         div status_tag s.qualification.qualified
       end
