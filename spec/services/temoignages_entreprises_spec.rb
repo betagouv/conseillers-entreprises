@@ -7,7 +7,7 @@ describe TemoignagesEntreprises do
     it 'fills every required field' do
       required_fields = %i[
         title theme_label site_theme landing landing_subject publication_date presentation quote
-        author essentials cta_title cta_text related_title
+        author essentials cta_title related_title
       ]
 
       temoignages.each do |key, temoignage|
@@ -17,11 +17,30 @@ describe TemoignagesEntreprises do
       end
     end
 
-    it 'gives every essential item a label and a value' do
+    it 'locates each business leader by department only, once, at the end of the author line' do
       temoignages.each do |key, temoignage|
-        temoignage.essentials.each do |essential|
-          expect(essential[:label]).to be_present, "#{key} has an essential item without label"
-          expect(essential[:text].presence || essential[:items].presence).to be_present, "#{key}: #{essential[:label]} is empty"
+        expect(temoignage.author).to match(/\A[^,]+, [^()]+?(?: \([^()]+\))?\z/), "#{key}: #{temoignage.author}"
+        expect(temoignage.author).not_to match(/ à \p{Lu}/), "#{key} names a town: #{temoignage.author}"
+
+        department = temoignage.author[/\(([^()]+)\)\z/, 1]
+        expect(temoignage.essentials[:activity]).not_to include(department), "#{key} repeats #{department} in its activity" if department
+      end
+    end
+
+    it 'speaks of a single advisor in the singular' do
+      temoignages.each do |key, temoignage|
+        next if temoignage.essentials[:advisors].is_a?(Array)
+
+        texts = [temoignage.presentation, *temoignage.essentials.except(:advisors).values.flatten]
+        expect(texts.join("\n")).not_to match(/mise? en relation avec (des|les) (interlocuteurs|conseillers|partenaires)/i), "#{key} has a single advisor"
+      end
+    end
+
+    it 'gives every essential row a translated label and a value' do
+      temoignages.each do |key, temoignage|
+        temoignage.essentials.each do |row, value|
+          expect(I18n.exists?("about.temoignages_entreprises.essentials.#{row}")).to be(true), "#{key}: #{row} has no label"
+          expect(value).to be_present, "#{key}: #{row} is empty"
         end
       end
     end

@@ -12,10 +12,14 @@ module TemoignagesEntreprises
   }.freeze
 
   Temoignage = Data.define(:title, :theme_label, :site_theme, :landing, :landing_subject, :publication_date,
-                           :presentation, :quote, :author, :essentials, :note, :cta_title, :cta_text,
+                           :presentation, :quote, :author, :essentials, :cta_title,
                            :related_title) do
     def need
-      essentials.find { it[:label] == 'Besoin' }&.dig(:text)
+      essentials[:need]
+    end
+
+    def reported_delay?
+      essentials.key?(:reported_delay)
     end
 
     def color

@@ -26,16 +26,28 @@ fr:
     temoignage:
       temoignage_alt: Photo de %{author}
     temoignages_entreprises:
+      essentials:
+        activity: Activité
+        advisors: Conseillers intervenus
+        answer: Réponse apportée
+        follow_up: Suite donnée
+        identified_aids: Aides identifiées et mobilisées
+        mobilized_aid: Aide mobilisée
+        need: Besoin
+        reported_delay: Délai rapporté
+        result: Résultat
       index:
         filter_all: Tous (%{count})
         filters_label: Filtrer par sujet
-        intro_partners: Ils ont exprimé leur besoin une seule fois et ont été rappelés par les conseillers compétents près de chez eux (ADIE, Banque de France, Chambre de Commerce et d’Industrie, Chambre de Métiers et de l’Artisanat, DGFIP, France Travail Pro, opérateurs de compétences, URSSAF, …). Ces conseillers se sont coordonnés pour mettre en commun leur expertise et apporter collectivement une réponse.
+        intro_partners: Ils ont exprimé leur besoin une seule fois et ont été rappelés par les conseillers compétents près de chez eux (ADIE, Banque de France, Chambre de Commerce et d’Industrie, Chambre de Métiers et de l’Artisanat, DGFIP, France Travail Pro, opérateurs de compétences, URSSAF, …). Ces conseillers se sont coordonnés pour mettre en commun leur expertise et apporter collectivement une réponse adaptée.
         intro_subjects: 'Découvrez les avis et témoignages de chefs d’entreprise qui ont déjà fait appel au service sur différents sujets : Financement, difficultés, recrutement, droit du travail, développement commercial, transition écologique, numérique, transmission d''entreprise…'
         list_subtitle: Des situations concrètes, des réponses adaptées et un accompagnement par les partenaires publics.
         list_title: Les témoignages des dirigeants
         title_long: 'Ces chefs d’entreprises ont utilisé le Service Public Conseillers entreprises : découvrez leurs avis et témoignages'
       show:
         cta_button: Être rappelé pour mon besoin
+        cta_text: Vous pouvez déposer une seule demande sur le Service Public Conseillers entreprises. Les partenaires publics et parapublics compétents vous rappellent et se coordonnent pour vous apporter une réponse adaptée à votre situation.
+        delay_note: Le délai est celui indiqué par la personne. Il varie selon les situations et ne constitue pas un engagement du service.
         essentials_title: L’essentiel de cette demande
         published_on: Publié le %{date}
         quote_title: Son témoignage

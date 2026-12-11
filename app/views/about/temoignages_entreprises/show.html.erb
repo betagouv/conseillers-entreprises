@@ -30,18 +30,18 @@
             <div class="fr-table__content">
               <table aria-labelledby="essentials-title">
                 <tbody>
-                  <% @temoignage.essentials.each do |essential| %>
+                  <% @temoignage.essentials.each do |row, value| %>
                     <tr>
-                      <th scope="row" class="fr-cell--multiline"><%= essential[:label] %></th>
+                      <th scope="row" class="fr-cell--multiline"><%= t("about.temoignages_entreprises.essentials.#{row}") %></th>
                       <td class="fr-cell--multiline">
-                        <% if essential[:items].present? %>
+                        <% if value.is_a?(Array) %>
                           <ul>
-                            <% essential[:items].each do |item| %>
+                            <% value.each do |item| %>
                               <li><%= item %></li>
                             <% end %>
                           </ul>
                         <% else %>
-                          <%= essential[:text] %>
+                          <%= value %>
                         <% end %>
                       </td>
                     </tr>
@@ -52,13 +52,13 @@
           </div>
         </div>
       </div>
-      <% if @temoignage.note.present? %>
-        <p class="fr-text--xs fr-icon-information-line"><%= @temoignage.note %></p>
+      <% if @temoignage.reported_delay? %>
+        <p class="fr-text--xs fr-icon-information-line"><%= t('.delay_note') %></p>
       <% end %>
 
       <div class="fr-callout fr-icon-chat-3-line fr-mt-6w">
         <h2 class="fr-callout__title"><%= @temoignage.cta_title %></h2>
-        <p class="fr-callout__text"><%= @temoignage.cta_text %></p>
+        <p class="fr-callout__text"><%= t('.cta_text') %></p>
         <%= link_to t('.cta_button'), @new_solicitation_path, class: 'fr-btn fr-mt-2w', data: { turbo: false } %>
       </div>
 
