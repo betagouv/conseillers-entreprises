@@ -3,13 +3,13 @@ ActiveAdmin.register Contact do
 
   ## Index
   #
-  includes :company
+  includes :company, :last_sent_message
 
   index do
     selectable_column
     column(:coordinates, sortable: :full_name) do |c|
       div admin_link_to(c)
-      div '✉ ' + (c.email || '')
+      div safe_join(['✉ ', c.email, email_link_with_status(c)])
       div '✆ ' + (c.phone_number || '')
     end
     column(:company) do |c|
@@ -40,7 +40,7 @@ ActiveAdmin.register Contact do
   show do
     attributes_table do
       row :full_name
-      row :email
+      row(:email) { safe_join([it.email, email_link_with_status(it)]) }
       row :phone_number
       row :company
     end

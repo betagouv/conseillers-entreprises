@@ -3,8 +3,6 @@
     %li.name
       %b
         = link_to user.full_name, admin_user_path(user), title: t('admin_link')
-        - if user.invitation_not_accepted?
-          %span.picto.ri-mail-forbid-line{ 'aria-hidden': 'true', title: t('.invitation_not_accepted') }
     - if user.job.present?
       %li
         %span.picto.ri-contacts-book-line{ 'aria-hidden': 'true' }
@@ -16,4 +14,7 @@
     - if user.email.present?
       %li
         %span.picto.ri-mail-line{ 'aria-hidden': 'true' }
-        = mail_to user.email, user.email, class: 'fr-link fr-text--sm'
+        %span.break-word.fr-text--sm
+          = user.email
+          = invitation_not_accepted_tag(user)
+          = email_status_tag(user)

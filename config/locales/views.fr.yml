@@ -214,8 +214,6 @@ fr:
       show_questionnaire: Répondre au questionnaire
       subtitle: Votre expérience avec le Service Public Conseillers entreprises.
       title: Enquête de satisfaction
-    user_admin_view:
-      invitation_not_accepted: Cette personne n’a pas encore accepté son invitation
   at_your_disposal: Nous restons à votre disposition pour tout complément d’informations.
   autocomplete_assistive_hint: Lorsque les résultats de l’auto-complétion sont disponibles, utilisez les flèches haut et bas pour les examiner et Entrée pour sélectionner une option. Les utilisateurs d’appareils tactiles peuvent sélectionner une option par en glissant et tapotant l'écran.
   autocomplete_query_too_short: Saisissez au moins %{minQueryLength} caractères.
@@ -363,8 +361,6 @@ fr:
           full_name_placeholder: 'Exemple : Marie Dupont'
           phone_number: Numéro de télephone
           your_contact_in_the_company: 'Contact de l’entreprise %{company_name} :'
-        expert_content:
-          invitation_not_accepted: Au moins une personne n’a pas encore accepté son invitation
         matches:
           add_expert: Ajouter un ou une expert·e
           add_expert_label: Rechercher par nom d’équipe, antenne, institution...
@@ -550,6 +546,7 @@ fr:
       national_perimeter:
         label: Périmètre national
         value: with_national_perimeter
+    invitation_not_accepted: Au moins une personne n’a pas encore accepté son invitation
     page_entries_info:
       many_pages_html: "<strong>%{total}</strong> %{name} (affichage de %{start} à %{end})"
       many_search_pages_html: "<strong>%{total}</strong> Résultats trouvés (affichage de %{start} à %{end})"

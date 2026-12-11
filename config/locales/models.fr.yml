@@ -115,6 +115,7 @@ fr:
       intern: Interne
       invitation_not_accepted: Invitations pas encore acceptées
       is_archived: Archivés
+      ko: Erreur
       managers: Responsables d’antenne
       managers_not_invited: Responsables non invités
       no_team: Solo
@@ -122,6 +123,7 @@ fr:
       not_invited: Invitations non envoyées
       not_shared: Non partagé
       not_taken_after_3_weeks: 3 semaines sans réponse
+      ok: Transmis avec certitude
       old_active_invitation_not_accepted: Invitations non acceptées (+ de 6 mois)
       opco: Opco
       qualification_in_progress: Qualifiées par l’IA, en cours
@@ -140,8 +142,14 @@ fr:
         diagnosis_completed: Besoins identifiés dans des analyses terminées
         from_solicitation: Analyses à partir d’une sollicitation directe
         from_visit: Analyses faites par des conseillers suite à une visite
+        ko: Message bloqué ou en erreur.
         never_used: L’utilisateur devra choisir son mot de passe (recevoir une invitation ou une notification) pour se connecter
+        ok: Message transmis avec certitude.
+        unknown: Transmission en cours.
+        warning: Problème potentiel de transmission. Il est possible, voire probable, que le destinataire ne l’ait pas lu.
         without_activity: Absence d’activité depuis deux ans (ni commentaire, ni refus, ni prise en charge)
+      unknown: En cours
+      warning: Problème potentiel
       with_custom_communes: Zone spécifique (old)
       with_deleted_expert: Expert supprimé
       with_territorial_zones: Avec des territoires spécifiques
@@ -151,6 +159,9 @@ fr:
       without_subjects: Sans compétence
       without_territorial_zones: Sans zone d'intervention
       without_users: Sans utilisateur
+    sent_messages:
+      refresh: Récupérer les derniers évènements Brevo
+      refreshed: Évènements Brevo récupérés
     solicitations:
       batch_delete: Supprimer
       delete: Supprimer la sollicitation
@@ -558,6 +569,27 @@ fr:
         label: Entreprise
         query: Requête
         user: Utilisateur
+      sent_message:
+        action_name: Message envoyé
+        last_event: Dernier évènement
+        last_event_at: Date de l’évènement
+        message_identifier: Message-ID
+        to: Destinataire
+      sent_message/statuses:
+        ko: Erreur
+        ok: Transmis avec certitude
+        unknown: En cours
+        warning: Problème potentiel
+      sent_message/statuses/admin:
+        ko: "⚠️"
+        ok: "✓"
+        unknown: "?"
+        warning: "⚠"
+      sent_message/statuses/long:
+        ko: Message bloqué ou en erreur.
+        ok: Message transmis avec certitude.
+        unknown: Transmission en cours.
+        warning: Problème potentiel de transmission. Il est possible, voire probable, que le destinataire ne l’ait pas lu.
       solicitation:
         code_region: Région
         company_legal_form_code: Forme juridique entreprise
@@ -919,6 +951,9 @@ fr:
       search:
         one: Recherche
         other: Recherches
+      sent_message:
+        one: Message envoyé
+        other: Messages envoyés
       shared_satisfaction:
         one: Le partage de satisfaction
         other: Le partage des satisfactions

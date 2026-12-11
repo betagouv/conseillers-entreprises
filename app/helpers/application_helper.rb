@@ -54,4 +54,34 @@ module ApplicationHelper
   def i18n_stimulus_values(controller, scope)
     I18n.t(scope).transform_keys { |key| "data-#{controller.dasherize}-#{key.to_s.dasherize}-value" }
   end
+
+  def email_status_tag(thing_with_email, link: true)
+    return unless current_user.is_admin?
+
+    status = thing_with_email.known_email_status
+    return if status.blank?
+
+    icon = {
+      ko: "ri-mail-close-fill",
+      ok: "ri-mail-check-fill",
+      unknown: "ri-mail-fill",
+      warning: "ri-mail-close-fill"
+    }[status]
+    title = SentMessage.human_attribute_value(:status, status, context: :long)
+
+    if link
+      tag.sup do
+        path = admin_sent_messages_path('q[to_eq]': thing_with_email.email)
+        link_to "", path, class: "picto #{icon} tag--email-status", title: title, data: { status: status, turbo: false }
+      end
+    else
+      tag.sup class: "picto #{icon}", title: title, data: { status: status }
+    end
+  end
+
+  def invitation_not_accepted_tag(users)
+    return if Array(users).none?(&:invitation_not_accepted?)
+
+    tag.sup class: 'picto ri-mail-forbid-line', 'aria-hidden': 'true', title: t('helpers.invitation_not_accepted')
+  end
 end
