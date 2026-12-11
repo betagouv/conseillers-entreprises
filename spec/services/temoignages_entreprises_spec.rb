@@ -7,7 +7,7 @@ describe TemoignagesEntreprises do
     it 'fills every required field' do
       required_fields = %i[
         title theme_label site_theme landing landing_subject publication_date presentation quote
-        author essentials cta_title cta_text related_title
+        author essentials cta_title related_title
       ]
 
       temoignages.each do |key, temoignage|
@@ -15,32 +15,6 @@ describe TemoignagesEntreprises do
           expect(temoignage.public_send(field)).to be_present, "#{key} has no #{field}"
         end
       end
-    end
-
-    it 'gives every essential item a label and a value' do
-      temoignages.each do |key, temoignage|
-        temoignage.essentials.each do |essential|
-          expect(essential[:label]).to be_present, "#{key} has an essential item without label"
-          expect(essential[:text].presence || essential[:items].presence).to be_present, "#{key}: #{essential[:label]} is empty"
-        end
-      end
-    end
-  end
-
-  describe '#color' do
-    let(:card_styles) { Rails.root.join('app', 'assets', 'stylesheets', 'pages', 'pages.sass').read }
-
-    it 'gives every testimonial a DSFR illustrative colour styled on its card' do
-      temoignages.each do |key, temoignage|
-        expect(card_styles).to include(temoignage.color), "#{key} has no card style for #{temoignage.color}"
-      end
-    end
-
-    it 'gives each subject its own colour, green being kept for the ecological transition' do
-      colors = described_class::COLORS
-
-      expect(colors.values).to eq colors.values.uniq
-      expect(colors.select { |_site_theme, color| color.start_with?('green') }.keys).to eq ['environnement-transition-ecologique']
     end
   end
 

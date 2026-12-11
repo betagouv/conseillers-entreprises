@@ -1,25 +1,29 @@
 module TemoignagesEntreprises
   COLORS = {
-    'cession-reprise' => 'brown-caramel',
-    'contactez-nous' => 'blue-cumulus',
-    'developpement-commercial' => 'yellow-tournesol',
-    'droit-du-travail' => 'purple-glycine',
-    'environnement-transition-ecologique' => 'green-bourgeon',
-    'financement-projets' => 'blue-ecume',
-    'internet-web' => 'orange-terre-battue',
-    'recrutement-formation' => 'pink-macaron',
-    'sante-securite-travail' => 'pink-tuile'
+    'cession-reprise': 'brown-caramel',
+    'contactez-nous': 'blue-cumulus',
+    'developpement-commercial': 'yellow-tournesol',
+    'droit-du-travail': 'purple-glycine',
+    'environnement-transition-ecologique': 'green-bourgeon',
+    'financement-projets': 'blue-ecume',
+    'internet-web': 'orange-terre-battue',
+    'recrutement-formation': 'pink-macaron',
+    'sante-securite-travail': 'pink-tuile'
   }.freeze
 
   Temoignage = Data.define(:title, :theme_label, :site_theme, :landing, :landing_subject, :publication_date,
-                           :presentation, :quote, :author, :essentials, :note, :cta_title, :cta_text,
+                           :presentation, :quote, :author, :essentials, :cta_title,
                            :related_title) do
     def need
-      essentials.find { it[:label] == 'Besoin' }&.dig(:text)
+      essentials[:need]
+    end
+
+    def reported_delay?
+      essentials.key?(:reported_delay)
     end
 
     def color
-      COLORS.fetch(site_theme)
+      COLORS.fetch(site_theme.to_sym)
     end
   end
 
