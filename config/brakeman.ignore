@@ -7,7 +7,7 @@
       "check_name": "CrossSiteScripting",
       "message": "Unescaped model attribute",
       "file": "app/views/experts/_expert.html.haml",
-      "line": 84,
+      "line": 87,
       "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
       "code": "build_admin_expert_card_footer(:taking_care_matches, (Unresolved Model).new)",
       "render_path": [
@@ -41,6 +41,29 @@
       "confidence": "Weak",
       "cwe_id": [
         79
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "8487cf150daf4331f069b507c2a5db136baf5dcb2a0b031f4df7d05d9dafb406",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/sent_message.rb",
+      "line": 81,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "SentMessage.update_all(\"last_event = events.event,\\nlast_event_at = events.date::timestamp with time zone,\\nupdated_at = CURRENT_TIMESTAMP\\nFROM ( VALUES #{events.map do\n sanitize_sql([\"(?,?,?)\", *event])\n end.join(\",\")}) AS events (message_identifier, event, date)\\nWHERE\\tsent_messages.message_identifier = events.message_identifier\\n\".squish)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "SentMessage",
+        "method": "SentMessage.update_events"
+      },
+      "user_input": "events.map do\n sanitize_sql([\"(?,?,?)\", *event])\n end.join(\",\")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
       ],
       "note": ""
     },
@@ -192,5 +215,5 @@
       "note": "Raw SQL built from trusted constants (enum values, column/table names, fixed labels) — never user input"
     }
   ],
-  "brakeman_version": "8.1.0"
+  "brakeman_version": "8.1.1"
 }
