@@ -767,7 +767,7 @@ class Solicitation < ApplicationRecord
 
   def region
     return if code_region.nil?
-    DecoupageAdministratif::Region.find(code_region.to_s)
+    DecoupageAdministratif::Region.find(sprintf('%02i', code_region))
   end
 
   def spam?
