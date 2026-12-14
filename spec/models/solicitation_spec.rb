@@ -487,25 +487,25 @@ end
     it { is_expected.to contain_exactly(solicitation) }
   end
 
-  describe '#description_cont' do
+  describe '#description_i_cont' do
     let(:solicitation) { create :solicitation, description: 'Description de test' }
     let!(:solicitation2) { create :solicitation, description: 'Une autre description' }
 
-    subject { described_class.description_cont('test') }
+    subject { described_class.description_i_cont('test') }
 
     it { is_expected.to contain_exactly(solicitation) }
   end
 
-  describe '.mtm_campaign_cont_sql' do
+  describe '.mtm_campaign_i_cont_sql' do
     let!(:from_pk_campaign) { create :solicitation, form_info: { pk_campaign: 'entreprendre-2026' } }
     let!(:from_mtm_campaign) { create :solicitation, form_info: { mtm_campaign: 'via-entreprendre' } }
     let!(:other) { create :solicitation, form_info: { mtm_campaign: 'googleads' } }
 
-    subject { described_class.where(described_class.mtm_campaign_cont_sql('entreprendre')) }
+    subject { described_class.where(described_class.mtm_campaign_i_cont_sql('entreprendre')) }
 
-    it 'matches the same rows as the mtm_campaign_cont scope' do
+    it 'matches the same rows as the mtm_campaign_i_cont scope' do
       is_expected.to contain_exactly(from_pk_campaign, from_mtm_campaign)
-      is_expected.to match_array(described_class.mtm_campaign_cont('entreprendre'))
+      is_expected.to match_array(described_class.mtm_campaign_i_cont('entreprendre'))
     end
   end
 
@@ -531,29 +531,29 @@ end
     it { is_expected.to contain_exactly(solicitation) }
   end
 
-  describe '#name_cont' do
+  describe '#name_i_cont' do
     let(:solicitation) { create :solicitation, full_name: 'Pink Floyd' }
     let!(:solicitation2) { create :solicitation, full_name: 'Edith Piaf' }
 
-    subject { described_class.name_cont('Pink') }
+    subject { described_class.name_i_cont('Pink') }
 
     it { is_expected.to contain_exactly(solicitation) }
   end
 
-  describe '#email_cont' do
+  describe '#email_i_cont' do
     let(:solicitation) { create :solicitation, email: 'kingju@wanadoo.fr' }
     let!(:solicitation2) { create :solicitation, email: 'edith@piaf.fr' }
 
-    subject { described_class.email_cont('kingju') }
+    subject { described_class.email_i_cont('kingju') }
 
     it { is_expected.to contain_exactly(solicitation) }
   end
 
-  describe '#siret_cont' do
+  describe '#siret_i_cont' do
     let(:solicitation) { create :solicitation, siret: '11000101300017' }
     let!(:solicitation2) { create :solicitation, siret: '89233420200017' }
 
-    subject { described_class.siret_cont('110001013') }
+    subject { described_class.siret_i_cont('110001013') }
 
     it { is_expected.to contain_exactly(solicitation) }
   end

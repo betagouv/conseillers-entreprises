@@ -71,10 +71,10 @@ ActiveAdmin.register Match do
   end
 
   ## Filtres entreprise
-  filter :facility_siret_cont
-  filter :solicitation_full_name_cont
-  filter :solicitation_email_cont
-  filter :solicitation_phone_number_cont
+  filter :facility_siret_i_cont
+  filter :solicitation_full_name_i_cont
+  filter :solicitation_email_i_cont
+  filter :solicitation_phone_number_i_cont
   filter :facility, as: :ajax_select, data: { url: :admin_facilities_path, search_fields: [:name] }
   filter :company_legal_form_code, as: :string
   filter :facility_naf_code_a10, as: :select, collection: -> { naf_a10_collection }

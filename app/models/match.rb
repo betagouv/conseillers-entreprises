@@ -138,36 +138,36 @@ class Match < ApplicationRecord
     joins(:solicitation).where(solicitations: { created_at: ..val })
   end
 
-  scope :solicitation_mtm_campaign_cont, -> (query) {
-    joins(:solicitation).merge(Solicitation.mtm_campaign_cont(query))
+  scope :solicitation_mtm_campaign_i_cont, -> (query) {
+    joins(:solicitation).merge(Solicitation.mtm_campaign_i_cont(query))
   }
 
   scope :solicitation_mtm_campaign_eq, -> (query) {
     joins(:solicitation).merge(Solicitation.mtm_campaign_eq(query))
   }
 
-  scope :solicitation_mtm_campaign_start, -> (query) {
-    joins(:solicitation).merge(Solicitation.mtm_campaign_start(query))
+  scope :solicitation_mtm_campaign_i_start, -> (query) {
+    joins(:solicitation).merge(Solicitation.mtm_campaign_i_start(query))
   }
 
-  scope :solicitation_mtm_campaign_end, -> (query) {
-    joins(:solicitation).merge(Solicitation.mtm_campaign_end(query))
+  scope :solicitation_mtm_campaign_i_end, -> (query) {
+    joins(:solicitation).merge(Solicitation.mtm_campaign_i_end(query))
   }
 
-  scope :solicitation_mtm_kwd_cont, -> (query) {
-    joins(:solicitation).merge(Solicitation.mtm_kwd_cont(query))
+  scope :solicitation_mtm_kwd_i_cont, -> (query) {
+    joins(:solicitation).merge(Solicitation.mtm_kwd_i_cont(query))
   }
 
   scope :solicitation_mtm_kwd_eq, -> (query) {
     joins(:solicitation).merge(Solicitation.mtm_kwd_eq(query))
   }
 
-  scope :solicitation_mtm_kwd_start, -> (query) {
-    joins(:solicitation).merge(Solicitation.mtm_kwd_start(query))
+  scope :solicitation_mtm_kwd_i_start, -> (query) {
+    joins(:solicitation).merge(Solicitation.mtm_kwd_i_start(query))
   }
 
-  scope :solicitation_mtm_kwd_end, -> (query) {
-    joins(:solicitation).merge(Solicitation.mtm_kwd_end(query))
+  scope :solicitation_mtm_kwd_i_end, -> (query) {
+    joins(:solicitation).merge(Solicitation.mtm_kwd_i_end(query))
   }
 
   scope :taken_care_before, -> (number_of_days) {
@@ -269,8 +269,8 @@ class Match < ApplicationRecord
   def self.ransackable_scopes(auth_object = nil)
     [
       :sent, :solicitation_created_at_gteq, :solicitation_created_at_lteq,
-      :solicitation_mtm_campaign_cont, :solicitation_mtm_campaign_eq, :solicitation_mtm_campaign_start, :solicitation_mtm_campaign_end,
-      :solicitation_mtm_kwd_cont, :solicitation_mtm_kwd_eq, :solicitation_mtm_kwd_start, :solicitation_mtm_kwd_end,
+      :solicitation_mtm_campaign_i_cont, :solicitation_mtm_campaign_eq, :solicitation_mtm_campaign_i_start, :solicitation_mtm_campaign_i_end,
+      :solicitation_mtm_kwd_i_cont, :solicitation_mtm_kwd_eq, :solicitation_mtm_kwd_i_start, :solicitation_mtm_kwd_i_end,
       :company_simple_effectif_eq, :facility_region_eq
     ]
   end

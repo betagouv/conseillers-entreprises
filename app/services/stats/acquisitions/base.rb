@@ -7,11 +7,11 @@ module Stats::Acquisitions::Base
 
   def aggregate_filters
     {
-      from_entreprendre: Solicitation.mtm_campaign_cont_sql('entreprendre'),
-      from_google_ads: Solicitation.mtm_campaign_cont_sql('googleads'),
+      from_entreprendre: Solicitation.mtm_campaign_i_cont_sql('entreprendre'),
+      from_google_ads: Solicitation.mtm_campaign_i_cont_sql('googleads'),
       from_iframes: Solicitation.from_integration_sql(:iframe),
-      from_redirections: "(#{Solicitation.mtm_campaign_cont_sql('orientation-partenaire')} OR " \
-                         "#{Solicitation.mtm_campaign_cont_sql('compartenaire')})",
+      from_redirections: "(#{Solicitation.mtm_campaign_i_cont_sql('orientation-partenaire')} OR " \
+                         "#{Solicitation.mtm_campaign_i_cont_sql('compartenaire')})",
       from_api: Solicitation.from_integration_sql(:api),
     }
   end

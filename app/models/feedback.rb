@@ -59,7 +59,7 @@ class Feedback < ApplicationRecord
   scope :landing_eq, -> (landing) do
     joins(feedback_need: { diagnosis: { solicitation: :landing } }).where(diagnoses: { solicitations: { landings: landing } })
   end
-  scope :mtm_campaign_cont, -> (query) do
+  scope :mtm_campaign_i_cont, -> (query) do
     Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'mtm_campaign' ILIKE ?", "%#{query}%")
       .or(Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'pk_campaign' ILIKE ?", "%#{query}%"))
   end
@@ -67,15 +67,15 @@ class Feedback < ApplicationRecord
     Feedback.joins(feedback_need: { diagnosis: :solicitation }).where('form_info @> ?', { pk_campaign: query }.to_json)
       .or(Feedback.joins(feedback_need: { diagnosis: :solicitation }).where('form_info @> ?', { mtm_campaign: query }.to_json))
   end
-  scope :mtm_campaign_start, -> (query) do
+  scope :mtm_campaign_i_start, -> (query) do
     Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'pk_campaign' ILIKE ?", "#{query}%")
       .or(Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'mtm_campaign' ILIKE ?", "#{query}%"))
   end
-  scope :mtm_campaign_end, -> (query) do
+  scope :mtm_campaign_i_end, -> (query) do
     Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'pk_campaign' ILIKE ?", "%#{query}")
       .or(Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'mtm_campaign' ILIKE ?", "%#{query}"))
   end
-  scope :mtm_kwd_cont, -> (query) do
+  scope :mtm_kwd_i_cont, -> (query) do
     Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'mtm_kwd' ILIKE ?", "%#{query}%")
       .or(Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'pk_kwd' ILIKE ?", "%#{query}%"))
   end
@@ -83,11 +83,11 @@ class Feedback < ApplicationRecord
     Feedback.joins(feedback_need: { diagnosis: :solicitation }).where('form_info @> ?', { pk_kwd: query }.to_json)
       .or(Feedback.joins(feedback_need: { diagnosis: :solicitation }).where('form_info @> ?', { mtm_kwd: query }.to_json))
   end
-  scope :mtm_kwd_start, -> (query) do
+  scope :mtm_kwd_i_start, -> (query) do
     Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'pk_kwd' ILIKE ?", "#{query}%")
       .or(Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'mtm_kwd' ILIKE ?", "#{query}%"))
   end
-  scope :mtm_kwd_end, -> (query) do
+  scope :mtm_kwd_i_end, -> (query) do
     Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'pk_kwd' ILIKE ?", "%#{query}")
       .or(Feedback.joins(feedback_need: { diagnosis: :solicitation }).where("solicitations.form_info::json->>'mtm_kwd' ILIKE ?", "%#{query}"))
   end
@@ -143,8 +143,8 @@ class Feedback < ApplicationRecord
 
   def self.ransackable_scopes(auth_object = nil)
     [
-      :subject_eq, :theme_eq, :landing_eq, :mtm_campaign_cont, :mtm_campaign_eq, :mtm_campaign_start, :mtm_campaign_end,
-      :mtm_kwd_cont, :mtm_kwd_eq, :mtm_kwd_start, :mtm_kwd_end, :need_created_at_gteq, :need_created_at_lteq,
+      :subject_eq, :theme_eq, :landing_eq, :mtm_campaign_i_cont, :mtm_campaign_eq, :mtm_campaign_i_start, :mtm_campaign_i_end,
+      :mtm_kwd_i_cont, :mtm_kwd_eq, :mtm_kwd_i_start, :mtm_kwd_i_end, :need_created_at_gteq, :need_created_at_lteq,
       :user_antenne_eq, :user_antenne_region_eq, :user_institution_eq, :need_status_eq
     ]
   end

@@ -272,13 +272,13 @@ class Solicitation < ApplicationRecord
         .or(where(id: have_landing_subject(query)))
         .or(where(id: have_landing_theme(query)))
         .or(where(id: have_landing(query)))
-        .or(description_cont(query))
-        .or(name_cont(query))
-        .or(email_cont(query))
-        .or(siret_cont(query))
-        .or(mtm_kwd_cont(query))
-        .or(mtm_campaign_cont(query))
-        .or(relaunch_cont(query))
+        .or(description_i_cont(query))
+        .or(name_i_cont(query))
+        .or(email_i_cont(query))
+        .or(siret_i_cont(query))
+        .or(mtm_kwd_i_cont(query))
+        .or(mtm_campaign_i_cont(query))
+        .or(relaunch_i_cont(query))
     end
   end
 
@@ -298,23 +298,23 @@ class Solicitation < ApplicationRecord
     joins(:landing).where('landings.slug ILIKE ?', "%#{query}%")
   end
 
-  scope :description_cont, -> (query) do
+  scope :description_i_cont, -> (query) do
     where('solicitations.description ILIKE ?', "%#{query}%")
   end
 
-  scope :name_cont, -> (query) do
+  scope :name_i_cont, -> (query) do
     where('solicitations.full_name ILIKE ?', "%#{query}%")
   end
 
-  scope :email_cont, -> (query) do
+  scope :email_i_cont, -> (query) do
     where('solicitations.email ILIKE ?', "%#{query}%")
   end
 
-  scope :siret_cont, -> (query) do
+  scope :siret_i_cont, -> (query) do
     where('solicitations.siret ILIKE ?', "%#{query}%")
   end
 
-  scope :relaunch_cont, -> (query) {
+  scope :relaunch_i_cont, -> (query) {
     where("solicitations.form_info::json->>'relaunch' ILIKE ?", "%#{query}%")
   }
 
@@ -324,24 +324,24 @@ class Solicitation < ApplicationRecord
       .or(where('form_info @> ?', { mtm_campaign: query }.to_json))
   }
 
-  scope :mtm_campaign_start, -> (query) {
+  scope :mtm_campaign_i_start, -> (query) {
     where("solicitations.form_info::json->>'pk_campaign' ILIKE ?", "#{query}%")
       .or(where("solicitations.form_info::json->>'mtm_campaign' ILIKE ?", "#{query}%"))
   }
 
-  scope :mtm_campaign_end, -> (query) {
+  scope :mtm_campaign_i_end, -> (query) {
     where("solicitations.form_info::json->>'pk_campaign' ILIKE ?", "%#{query}")
       .or(where("solicitations.form_info::json->>'mtm_campaign' ILIKE ?", "%#{query}"))
   }
 
-  scope :mtm_campaign_cont, -> (query) {
+  scope :mtm_campaign_i_cont, -> (query) {
     where("solicitations.form_info::json->>'pk_campaign' ILIKE ?", "%#{query}%")
       .or(where("solicitations.form_info::json->>'mtm_campaign' ILIKE ?", "%#{query}%"))
   }
 
-  # Same match as `mtm_campaign_cont`, but returned as a raw SQL fragment so it can
+  # Same match as `mtm_campaign_i_cont`, but returned as a raw SQL fragment so it can
   # be reused inside an aggregate `FILTER (WHERE …)` (stats), where a relation can't be passed.
-  def self.mtm_campaign_cont_sql(value)
+  def self.mtm_campaign_i_cont_sql(value)
     escaped = sanitize_sql_like(value)
     "(solicitations.form_info::json->>'pk_campaign' ILIKE '%#{escaped}%' " \
       "OR solicitations.form_info::json->>'mtm_campaign' ILIKE '%#{escaped}%')"
@@ -352,31 +352,31 @@ class Solicitation < ApplicationRecord
       .or(where('form_info @> ?', { mtm_kwd: query }.to_json))
   }
 
-  scope :mtm_kwd_start, -> (query) {
+  scope :mtm_kwd_i_start, -> (query) {
     where("solicitations.form_info::json->>'pk_kwd' ILIKE ?", "#{query}%")
       .or(where("solicitations.form_info::json->>'mtm_kwd' ILIKE ?", "#{query}%"))
   }
 
-  scope :mtm_kwd_end, -> (query) {
+  scope :mtm_kwd_i_end, -> (query) {
     where("solicitations.form_info::json->>'pk_kwd' ILIKE ?", "%#{query}")
       .or(where("solicitations.form_info::json->>'mtm_kwd' ILIKE ?", "%#{query}"))
   }
 
-  scope :mtm_kwd_cont, -> (query) {
+  scope :mtm_kwd_i_cont, -> (query) {
     where("solicitations.form_info::json->>'pk_kwd' ILIKE ?", "%#{query}%")
       .or(where("solicitations.form_info::json->>'mtm_kwd' ILIKE ?", "%#{query}%"))
   }
 
   # pragmatisme : pas réussi à bien faire fonctionner le filtre relaunch_eq, mais filtre utilisé automatiquement en admin
   scope :relaunch_eq, -> (query) {
-    relaunch_cont(query)
+    relaunch_i_cont(query)
   }
 
-  scope :relaunch_start, -> (query) {
+  scope :relaunch_i_start, -> (query) {
     where("solicitations.form_info::json->>'relaunch' ILIKE ?", "#{query}%")
   }
 
-  scope :relaunch_end, -> (query) {
+  scope :relaunch_i_end, -> (query) {
     where("solicitations.form_info::json->>'relaunch' ILIKE ?", "%#{query}")
   }
 
@@ -819,9 +819,9 @@ class Solicitation < ApplicationRecord
 
   def self.ransackable_scopes(auth_object = nil)
     [
-      :mtm_campaign_cont, :mtm_campaign_eq, :mtm_campaign_start, :mtm_campaign_end,
-      :mtm_kwd_cont, :mtm_kwd_eq, :mtm_kwd_start, :mtm_kwd_end,
-      :relaunch_cont, :relaunch_eq, :relaunch_end, :relaunch_start,
+      :mtm_campaign_i_cont, :mtm_campaign_eq, :mtm_campaign_i_start, :mtm_campaign_i_end,
+      :mtm_kwd_i_cont, :mtm_kwd_eq, :mtm_kwd_i_start, :mtm_kwd_i_end,
+      :relaunch_i_cont, :relaunch_eq, :relaunch_i_end, :relaunch_i_start,
       :completion_eq, :company_simple_effectif_eq
     ]
   end
