@@ -72,6 +72,8 @@ gem 'parallel'
 gem 'omniauth-proconnect'
 gem 'omniauth-rails_csrf_protection'
 gem 'hashdiff'
+gem 'brevo'
+gem 'brevo-rails'
 
 # Notifiers
 gem 'appsignal'

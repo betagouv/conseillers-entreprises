@@ -7,7 +7,7 @@ ActiveAdmin.register Expert do
     helper ActiveAdminUtilitiesHelper
 
     def scoped_collection
-      base_includes = [:antenne, :institution]
+      base_includes = [:antenne, :institution, :last_sent_message]
       additional_includes = []
 
       case params[:scope]
@@ -82,7 +82,7 @@ ActiveAdmin.register Expert do
       div admin_link_to(e)
       unless e.deleted?
         div '➜ ' + (e.job || '')
-        div '✉ ' + (e.email || '')
+        div safe_join(['✉ ', e.email, email_link_with_status(e)])
         div '✆ ' + (e.phone_number || '')
       end
     end
@@ -154,7 +154,7 @@ ActiveAdmin.register Expert do
       row(:deleted_at) if resource.deleted?
       row :full_name
       row :job
-      row :email
+      row(:email) { safe_join([it.email, email_link_with_status(it)]) }
       row :phone_number
       row :institution
       row :antenne

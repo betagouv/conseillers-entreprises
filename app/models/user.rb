@@ -59,6 +59,7 @@ class User < ApplicationRecord
   #
   include PgSearch::Model
   include PersonConcern
+  include EmailStatus
   include InvolvementConcern
   include SoftDeletable
   include Monitoring

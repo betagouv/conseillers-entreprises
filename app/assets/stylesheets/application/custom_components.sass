@@ -7,3 +7,18 @@
   min-width: 0
   &.count-notification--green
     background-color: base.$green
+
+a[href].tag--email-status:not(:hover)
+  text-decoration: none
+  --underline-img: none
+
+.tag--email-status
+  padding-inline-start: .25em
+  &[data-status="ko"]
+    color: base.$orange
+  &[data-status="ok"]
+    color: base.$green
+  &[data-status="unknown"]
+    color: base.$blue-dark
+  &[data-status="warning"]
+    color: base.$warning-main-525

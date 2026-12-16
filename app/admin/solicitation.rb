@@ -71,8 +71,8 @@ ActiveAdmin.register Solicitation do
         end
       end
       div s.full_name
-      div s.normalized_phone_number
-      div mail_to(s.email)
+      div safe_join(['✉ ', s.email, email_link_with_status(s)])
+      div ['✆ ', s.normalized_phone_number].join
       hr
       div admin_attr(s, :requested_help_amount) if s.requested_help_amount.present?
       div admin_attr(s, :location) if s.location.present?

@@ -1,6 +1,6 @@
 module PersonHelper
   def person_block_raw(params)
-    defaults = { name: nil, prefix: nil, suffix: nil, job: nil, email: nil, phone_number: nil }
+    defaults = { name: nil, prefix: nil, suffix: nil, job: nil, email: nil, email_status: nil, phone_number: nil }
     params = defaults.merge!(params)
     render 'application/person', params
   end
@@ -12,6 +12,7 @@ module PersonHelper
       name: person.full_name,
       job: detailed_job(person),
       email: person.email,
+      email_status: email_status_tag(person),
       phone_number: person.phone_number
     }
     person_block_raw(params.merge(extra_params))

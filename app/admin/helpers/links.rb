@@ -29,6 +29,14 @@ module Admin
           div link_to text, admin_company_satisfactions_path('q[matches_expert_id_eq]': expert.id, 'q[shared_eq]': 'shared')
         end
       end
+
+      def email_link_with_status(thing_with_email)
+        status = thing_with_email.known_email_status
+        return if status.blank?
+
+        icon = SentMessage.human_attribute_value(:status, status, context: :admin)
+        tag.sup link_to(icon, admin_sent_messages_path('q[to_eq]': thing_with_email.email), class: "link--email-status")
+      end
     end
 
     Arbre::Element.include Links
