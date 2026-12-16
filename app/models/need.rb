@@ -363,8 +363,8 @@ class Need < ApplicationRecord
   end
 
   # Scopes for stats
-  scope :mtm_campaign_cont, -> (campaign) do
-    joins(diagnosis: :solicitation).merge(Solicitation.mtm_campaign_cont(campaign))
+  scope :mtm_campaign_i_cont, -> (campaign) do
+    joins(diagnosis: :solicitation).merge(Solicitation.mtm_campaign_i_cont(campaign))
   end
 
   scope :from_integration, -> (integration) do

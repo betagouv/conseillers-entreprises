@@ -2,7 +2,7 @@ module TerritorialZonesSearchable
   extend ActiveSupport::Concern
 
   def search_territorial_zones
-    query = params[:q][:nom_cont]
+    query = params[:q][:nom_i_cont]
 
     communes = DecoupageAdministratif::Commune.where(nom: query, case_insensitive: true, partial: true).map do |zone|
       zone_hash(zone, 'commune')

@@ -74,7 +74,7 @@ ActiveAdmin.register CompanySatisfaction do
   filter :experts, as: :ajax_select, data: { url: :admin_experts_path, search_fields: [:full_name] }
   filter :facility, as: :ajax_select, data: { url: :admin_facilities_path, search_fields: [:name] }
   filter :facility_region, as: :select, collection: -> { RegionOrderingService.call.map { |r| [r.nom, r.code] } }, label: 'Région'
-  filter :solicitation_email_cont
+  filter :solicitation_email_i_cont
   filter :landing, as: :ajax_select, collection: -> { Landing.not_archived.pluck(:title, :id) }, data: { url: :admin_landings_path, search_fields: [:title] }
 
   filter :solicitation_mtm_campaign, as: :string
