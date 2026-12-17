@@ -8,6 +8,7 @@ module ApiConsumption::Models
         :date_fermeture,
         :enseigne,
         :activite_principale,
+        :activite_principale_naf_rev2,
         :tranche_effectif_salarie,
         :diffusable_commercialement,
         :date_creation,
@@ -27,7 +28,7 @@ module ApiConsumption::Models
     end
 
     def naf_code
-      @naf_code ||= activite_principale['code']
+      @naf_code ||= current_activite_principale['code']
     end
 
     def naf_code_a10
@@ -35,7 +36,7 @@ module ApiConsumption::Models
     end
 
     def naf_libelle
-      @naf_libelle ||= activite_principale['libelle']
+      @naf_libelle ||= current_activite_principale['libelle']
     end
 
     def effectif_regime_general
@@ -89,6 +90,12 @@ module ApiConsumption::Models
     end
 
     private
+
+    # A closed unit only has a NAF rév. 2 code
+    def current_activite_principale
+      return activite_principale if activite_principale['code'].present? || activite_principale_naf_rev2.blank?
+      activite_principale_naf_rev2
+    end
 
     def rne_etablissement
       return nil if activites_secondaires.blank?

@@ -13,6 +13,31 @@ RSpec.describe ApiConsumption::Models::Facility::ApiEntreprise do
     end
   end
 
+  describe 'naf' do
+    let(:naf_rev2) { { "code" => "10.71C", "nomenclature" => "NAFRev2", "libelle" => "Boulangerie et boulangerie-pâtisserie" } }
+    let(:facility) { described_class.new("activite_principale" => activite_principale, "activite_principale_naf_rev2" => naf_rev2) }
+
+    context 'with an active facility' do
+      let(:activite_principale) { { "code" => "95.31G", "nomenclature" => "NAF2025", "libelle" => "Réparation et entretien de véhicules automobiles légers (moins de 3,5 tonnes)" } }
+
+      it 'uses the NAF 2025 code' do
+        expect(facility.naf_code).to eq "95.31G"
+        expect(facility.naf_libelle).to eq "Réparation et entretien de véhicules automobiles légers (moins de 3,5 tonnes)"
+        expect(facility.naf_code_a10).to eq "RU"
+      end
+    end
+
+    context 'with a closed facility, which has no NAF 2025 code' do
+      let(:activite_principale) { { "code" => nil, "nomenclature" => "NAF2025", "libelle" => "non référencé" } }
+
+      it 'keeps the NAF rév. 2 code' do
+        expect(facility.naf_code).to eq "10.71C"
+        expect(facility.naf_libelle).to eq "Boulangerie et boulangerie-pâtisserie"
+        expect(facility.naf_code_a10).to eq "BE"
+      end
+    end
+  end
+
   describe 'opcos' do
     let!(:opco) { create :institution, :opco, siren: "851296632", france_competence_code: "01" }
 

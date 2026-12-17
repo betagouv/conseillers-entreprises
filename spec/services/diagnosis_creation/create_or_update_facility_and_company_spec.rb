@@ -68,6 +68,31 @@ describe DiagnosisCreation::CreateOrUpdateFacilityAndCompany do
       end
     end
 
+    context 'when the facility already exists with a NAF rév. 2 code' do
+      let!(:facility) do
+        create :facility, siret: siret, naf_code: '6202A', naf_code_a10: 'JZ', naf_libelle: 'Conseil en systèmes et logiciels informatiques'
+      end
+
+      it 'switches an active facility to its NAF 2025 code' do
+        described_class.new(siret).call
+
+        expect(facility.reload.naf_code).to eq '6220G'
+        expect(facility.naf_code_a10).to eq NafCode.code_a10('6220G')
+      end
+
+      it 'keeps the NAF rév. 2 code of a closed facility' do
+        response = JSON.parse(file_fixture('api_entreprise_etablissement.json').read)
+        response['data']['activite_principale'].merge!('code' => nil, 'libelle' => 'non référencé')
+        stub_request(:get, etablissement_url).to_return(body: response.to_json)
+
+        described_class.new(siret).call
+
+        expect(facility.reload.naf_code).to eq '6202A'
+        expect(facility.naf_code_a10).to eq 'JZ'
+        expect(facility.naf_libelle).to eq 'Conseil en systèmes et logiciels informatiques'
+      end
+    end
+
     context 'when API requests fail (fallback behavior)' do
       let(:fallback_name) { 'Ma Nouvelle Entreprise' }
       let(:fallback_insee) { '13055' }

@@ -7,7 +7,7 @@
     "enseigne": null,
     "activite_principale": {
       "code": "62.20G",
-      "nomenclature": "NAF25",
+      "nomenclature": "NAF2025",
       "libelle": "Conseil en systèmes et logiciels informatiques"
     },
     "activite_principale_naf_rev2": {
@@ -51,7 +51,7 @@
       },
       "activite_principale": {
         "code": "62.20G",
-        "nomenclature": "NAF25",
+        "nomenclature": "NAF2025",
         "libelle": "Conseil en systèmes et logiciels informatiques"
       },
       "activite_principale_naf_rev2": {

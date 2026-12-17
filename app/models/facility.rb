@@ -56,7 +56,7 @@ class Facility < ApplicationRecord
 
   accepts_nested_attributes_for :company
 
-  before_create :sanitize_data
+  before_save :sanitize_data
 
   scope :with_siret, -> do
     where.not(siret: nil).where.not(siret: '')

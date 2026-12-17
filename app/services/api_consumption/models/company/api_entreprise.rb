@@ -11,6 +11,7 @@ module ApiConsumption::Models
         :personne_physique_attributs,
         :forme_juridique,
         :activite_principale,
+        :activite_principale_naf_rev2,
         :tranche_effectif_salarie,
         :etat_administratif,
         :economie_sociale_et_solidaire,
@@ -57,7 +58,7 @@ module ApiConsumption::Models
 
     # Ex : 6202A
     def naf_code
-      (activite_principale["code"].presence&.delete('.'))
+      (current_activite_principale["code"].presence&.delete('.'))
     end
 
     def naf_code_a10
@@ -65,7 +66,7 @@ module ApiConsumption::Models
     end
 
     def naf_libelle
-      @naf_libelle ||= (activite_principale["libelle"] || NafCode.level2_libelle(naf_code))
+      @naf_libelle ||= (current_activite_principale["libelle"] || NafCode.level2_libelle(naf_code))
     end
 
     def effectif_regime_general
@@ -97,6 +98,12 @@ module ApiConsumption::Models
     end
 
     private
+
+    # A closed unit only has a NAF rév. 2 code
+    def current_activite_principale
+      return activite_principale if activite_principale["code"].present? || activite_principale_naf_rev2.blank?
+      activite_principale_naf_rev2
+    end
 
     def personne_morale_name
       raison_sociale = personne_morale_attributs["raison_sociale"]
