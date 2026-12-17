@@ -180,7 +180,7 @@ ActiveAdmin.register Solicitation do
     column(:subject) { |s| s.landing_subject&.slug }
     column :diagnosis
     column(:badges) { |s| s.badges.join(",") }
-    column(:regions) { |s| s.region&.nom }
+    column(:regions) { |s| s.region&.nom } # here
     Solicitation::FORM_INFO_KEYS.each { |k| column k, humanize_name: false }
   end
 
