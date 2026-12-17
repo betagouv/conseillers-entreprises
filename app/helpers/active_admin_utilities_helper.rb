@@ -45,7 +45,7 @@ module ActiveAdminUtilitiesHelper
     if codes.size > 10
       raw_codes
     else
-      codes.map { |code| "#{code} - #{NafCode.naf_libelle(NafCode.level2_code(code), 'level2')}" }
+      codes.map { |code| "#{code} - #{NafCode.level2_libelle(code)}" }
         .join('<br>').html_safe
     end
   end

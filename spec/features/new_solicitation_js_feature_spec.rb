@@ -36,7 +36,7 @@ describe 'New Solicitation', :js do
       stub_request(:get, "https://api.insee.fr/api-sirene/3.11/siret/#{other_siret}")
         .with(headers: { 'X-INSEE-Api-Key-Integration' => 'api_key' })
         .to_return(status: 400, body: file_fixture('api_insee_siret_400.json'))
-      stub_request(:get, "https://entreprise.api.gouv.fr/v3/insee/sirene/etablissements/#{other_siret}?context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013")
+      stub_request(:get, "https://entreprise.api.gouv.fr/v4/insee/sirene/etablissements/#{other_siret}?context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013")
         .to_return(status: 200, body:
           { "data" =>
             { "siret" => "89448692700011",
@@ -145,7 +145,7 @@ describe 'New Solicitation', :js do
       stub_request(:get, api_url)
         .with(headers: { 'X-INSEE-Api-Key-Integration' => 'api_key' })
         .to_return(body: file_fixture(fixture_file))
-      stub_request(:get, "https://entreprise.api.gouv.fr/v3/insee/sirene/etablissements/#{query}?context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013").to_return(
+      stub_request(:get, "https://entreprise.api.gouv.fr/v4/insee/sirene/etablissements/#{query}?context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013").to_return(
         body: file_fixture('api_entreprise_etablissement.json')
       )
     end
@@ -295,7 +295,7 @@ describe 'New Solicitation', :js do
     let(:api_url) { "https://api.insee.fr/api-sirene/3.11/siret/#{query}" }
     let(:fixture_file) { 'api_insee_siret.json' }
     let(:query) { '41816609600069' }
-    let(:entreprise_api_url) { "https://entreprise.api.gouv.fr/v3/insee/sirene/etablissements/#{query}?context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013" }
+    let(:entreprise_api_url) { "https://entreprise.api.gouv.fr/v4/insee/sirene/etablissements/#{query}?context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013" }
 
     before do
       stub_request(:get, "https://recherche-entreprises.api.gouv.fr/search?mtm_campaign=conseillers-entreprises&q=toto")

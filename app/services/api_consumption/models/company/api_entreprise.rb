@@ -65,7 +65,7 @@ module ApiConsumption::Models
     end
 
     def naf_libelle
-      @naf_libelle ||= (activite_principale["libelle"] || NafCode.naf_libelle(NafCode.level2_code(naf_code), 'level2'))
+      @naf_libelle ||= (activite_principale["libelle"] || NafCode.level2_libelle(naf_code))
     end
 
     def effectif_regime_general

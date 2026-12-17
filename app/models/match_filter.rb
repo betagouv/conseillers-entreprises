@@ -27,6 +27,10 @@ class MatchFilter < ApplicationRecord
   belongs_to :filtrable_element, polymorphic: true
   has_and_belongs_to_many :subjects
 
+  ## Validations
+  #
+  validate :naf_codes_are_naf2025
+
   FILTERS = %i[
     min_years_of_existence
     max_years_of_existence
@@ -115,5 +119,14 @@ class MatchFilter < ApplicationRecord
   def raw_excluded_legal_forms=(legal_form_code)
     updated_legal_form_code = legal_form_code.split(/[,\s]/).delete_if(&:empty?)
     self.excluded_legal_forms = updated_legal_form_code
+  end
+
+  private
+
+  def naf_codes_are_naf2025
+    { raw_accepted_naf_codes: accepted_naf_codes, raw_excluded_naf_codes: excluded_naf_codes }.each do |attribute, naf_codes|
+      invalid_codes = Array(naf_codes).reject { |naf_code| NafCode.naf2025?(naf_code) }
+      errors.add(attribute, :not_naf2025, codes: invalid_codes.join(', ')) if invalid_codes.any?
+    end
   end
 end

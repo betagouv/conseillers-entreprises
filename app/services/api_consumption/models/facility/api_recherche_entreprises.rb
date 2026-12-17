@@ -3,6 +3,7 @@ module ApiConsumption::Models
     def self.fields
       [
         :activite_principale,
+        :activite_principale_naf25,
         :activite_principale_registre_metier,
         :adresse_complete,
         :adresse_complete_secondaire,
@@ -38,11 +39,11 @@ module ApiConsumption::Models
     end
 
     def naf_code_complet
-      activite_principale
+      activite_principale_naf25.presence || activite_principale
     end
 
     def naf_libelle
-      @naf_libelle ||= NafCode.naf_libelle(NafCode.level2_code(naf_code_complet), 'level2')
+      @naf_libelle ||= NafCode.level2_libelle(naf_code_complet)
     end
 
     def code_departement

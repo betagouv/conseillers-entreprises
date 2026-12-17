@@ -125,7 +125,7 @@ RSpec.describe Solicitation do
 
         describe 'with valid siret' do
           let(:token) { '1234' }
-          let(:api_url) { "https://entreprise.api.gouv.fr/v3/insee/sirene/etablissements/#{siret}?context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013" }
+          let(:api_url) { "https://entreprise.api.gouv.fr/v4/insee/sirene/etablissements/#{siret}?context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013" }
 
           before do
             ENV['API_ENTREPRISE_TOKEN'] = token
@@ -597,6 +597,12 @@ end
 
       context 'with intermediary' do
         let(:naf_code) { '70.22Z' }
+
+        it { is_expected.to be true }
+      end
+
+      context 'with intermediary in NAF 2025' do
+        let(:naf_code) { '70.20Y' }
 
         it { is_expected.to be true }
       end

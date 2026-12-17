@@ -804,6 +804,12 @@ fr:
         landing_themes:
           restrict_dependent_destroy:
             solicitations: Vous ne pouvez pas supprimer la thématique car des sollicitations y font référence
+        match_filter:
+          attributes:
+            raw_accepted_naf_codes:
+              not_naf2025: 'contiennent des codes absents de la NAF 2025 : %{codes}'
+            raw_excluded_naf_codes:
+              not_naf2025: 'contiennent des codes absents de la NAF 2025 : %{codes}'
         qualification:
           attributes:
             qualified:

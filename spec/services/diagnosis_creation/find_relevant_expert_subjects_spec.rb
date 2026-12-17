@@ -275,8 +275,8 @@ describe DiagnosisCreation::FindRelevantExpertSubjects do
       let(:need) { create :need, diagnosis: diagnosis, subject: need_subject }
 
       let!(:difficulte_subject) { create :subject }
-      let(:expert_filter_accepted_lega_forms) { create :match_filter, :for_antenne, accepted_naf_codes: ['1101Z', '1102A', '1102B'], subjects: [difficulte_subject] }
-      let(:match_filter_excluding_naf) { create :match_filter, :for_antenne, excluded_naf_codes: ['9001Z'], subjects: [difficulte_subject] }
+      let(:expert_filter_accepted_lega_forms) { create :match_filter, :for_antenne, accepted_naf_codes: ['1101Y', '1102G', '1102H'], subjects: [difficulte_subject] }
+      let(:match_filter_excluding_naf) { create :match_filter, :for_antenne, excluded_naf_codes: ['9039G'], subjects: [difficulte_subject] }
 
       let!(:es_including_naf) { create :expert_subject }
       let!(:es_excluding_naf) { create :expert_subject }
@@ -295,30 +295,51 @@ describe DiagnosisCreation::FindRelevantExpertSubjects do
 
       context 'matching accepted naf only' do
         let(:need_subject) { create :subject }
-        let(:facility) { create :facility, naf_code: '1102A' }
+        let(:facility) { create :facility, naf_code: '1102G' }
 
         it { is_expected.to contain_exactly(expert_subject_without_filter, es_including_naf, es_excluding_naf) }
       end
 
       context 'matching excluded naf only' do
         let(:need_subject) { create :subject }
-        let(:facility) { create :facility, naf_code: '9001Z' }
+        let(:facility) { create :facility, naf_code: '9039G' }
 
         it { is_expected.to contain_exactly(expert_subject_without_filter, es_including_naf, es_excluding_naf) }
       end
 
       context 'matching accepted naf and subject' do
         let(:need_subject) { difficulte_subject }
-        let(:facility) { create :facility, naf_code: '1102A' }
+        let(:facility) { create :facility, naf_code: '1102G' }
 
         it { is_expected.to contain_exactly(expert_subject_without_filter, es_including_naf, es_excluding_naf) }
       end
 
       context 'matching excluded naf and subject' do
         let(:need_subject) { difficulte_subject }
+        let(:facility) { create :facility, naf_code: '9039G' }
+
+        it { is_expected.to contain_exactly(expert_subject_without_filter) }
+      end
+
+      context 'matching accepted naf with a NAF rév. 2 code' do
+        let(:need_subject) { difficulte_subject }
+        let(:facility) { create :facility, naf_code: '1102A' }
+
+        it { is_expected.to contain_exactly(expert_subject_without_filter, es_including_naf, es_excluding_naf) }
+      end
+
+      context 'matching excluded naf with one of the successors of a NAF rév. 2 code' do
+        let(:need_subject) { difficulte_subject }
         let(:facility) { create :facility, naf_code: '9001Z' }
 
         it { is_expected.to contain_exactly(expert_subject_without_filter) }
+      end
+
+      context 'without naf code' do
+        let(:need_subject) { difficulte_subject }
+        let(:facility) { create :facility, naf_code: nil }
+
+        it { is_expected.to contain_exactly(expert_subject_without_filter, es_excluding_naf) }
       end
 
       context 'matching nothing' do

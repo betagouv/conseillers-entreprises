@@ -6,6 +6,11 @@
     "date_fermeture": null,
     "enseigne": null,
     "activite_principale": {
+      "code": "62.20G",
+      "nomenclature": "NAF25",
+      "libelle": "Conseil en systèmes et logiciels informatiques"
+    },
+    "activite_principale_naf_rev2": {
       "code": "62.02A",
       "nomenclature": "NAFRev2",
       "libelle": "Conseil en systèmes et logiciels informatiques"
@@ -45,6 +50,11 @@
         "libelle": "SAS, société par actions simplifiée"
       },
       "activite_principale": {
+        "code": "62.20G",
+        "nomenclature": "NAF25",
+        "libelle": "Conseil en systèmes et logiciels informatiques"
+      },
+      "activite_principale_naf_rev2": {
         "code": "62.02A",
         "nomenclature": "NAFRev2",
         "libelle": "Conseil en systèmes et logiciels informatiques"

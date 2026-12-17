@@ -22,6 +22,11 @@
       "libelle": "Entrepreneur individuel"
     },
     "activite_principale": {
+      "code": "82.10Y",
+      "nomenclature": "NAF25",
+      "libelle": "Activités de service de bureau et de soutien administratif"
+    },
+    "activite_principale_naf_rev2": {
       "code": "82.11Z",
       "nomenclature": "NAFRev2",
       "libelle": "Services administratifs combinés de bureau"
