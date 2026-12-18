@@ -29,7 +29,7 @@ class MatchFilter < ApplicationRecord
 
   ## Validations
   #
-  validate :naf_codes_are_naf2025
+  validate :naf_codes_are_naf2025, if: -> { accepted_naf_codes_changed? || excluded_naf_codes_changed? }
 
   FILTERS = %i[
     min_years_of_existence
@@ -93,12 +93,12 @@ class MatchFilter < ApplicationRecord
   end
 
   def raw_accepted_naf_codes=(naf_codes)
-    updated_naf_codes = naf_codes.delete('.').split(/[,\s]/).delete_if(&:empty?)
+    updated_naf_codes = naf_codes.delete('.').upcase.split(/[,\s]/).delete_if(&:empty?)
     self.accepted_naf_codes = updated_naf_codes
   end
 
   def raw_excluded_naf_codes=(naf_codes)
-    updated_naf_codes = naf_codes.delete('.').split(/[,\s]/).delete_if(&:empty?)
+    updated_naf_codes = naf_codes.delete('.').upcase.split(/[,\s]/).delete_if(&:empty?)
     self.excluded_naf_codes = updated_naf_codes
   end
 

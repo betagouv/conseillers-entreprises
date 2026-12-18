@@ -82,6 +82,14 @@ RSpec.describe MatchFilter do
         end
       end
     end
+
+    context 'when an old filter is updated without changing its NAF codes' do
+      let(:match_filter) { create :match_filter, :for_antenne }
+
+      before { match_filter.update_columns(accepted_naf_codes: ['1101Z']) }
+
+      it { expect(match_filter.update(effectif_min: 10)).to be true }
+    end
   end
 
   describe '#raw_accepted_naf_codes' do
