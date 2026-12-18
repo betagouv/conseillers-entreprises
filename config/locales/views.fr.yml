@@ -45,10 +45,12 @@ fr:
         list_title: Les témoignages des dirigeants
         title_long: 'Ces chefs d’entreprises ont utilisé le Service Public Conseillers entreprises : découvrez leurs avis et témoignages'
       show:
+        all_testimonials_link: Voir tous les témoignages d’entreprises
         cta_button: Être rappelé pour mon besoin
         cta_text: Vous pouvez déposer une seule demande sur le Service Public Conseillers entreprises. Les partenaires publics et parapublics compétents vous rappellent et se coordonnent pour vous apporter une réponse adaptée à votre situation.
         delay_note: Le délai est celui indiqué par la personne. Il varie selon les situations et ne constitue pas un engagement du service.
         essentials_title: L’essentiel de cette demande
+        other_testimonials_title: Autres témoignages
         published_on: Publié le %{date}
         quote_title: Son témoignage
       site_themes:

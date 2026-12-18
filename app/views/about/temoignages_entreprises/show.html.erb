@@ -69,6 +69,11 @@
             <li><%= link_to temoignage.author, temoignages_entreprise_path(key) %></li>
           <% end %>
         </ul>
+      <% else %>
+        <h2 class="fr-mt-6w"><%= t('.other_testimonials_title') %></h2>
+        <ul>
+          <li><%= link_to t('.all_testimonials_link'), temoignages_entreprises_path %></li>
+        </ul>
       <% end %>
     </div>
   </div>

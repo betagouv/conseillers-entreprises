@@ -152,8 +152,9 @@ describe 'Témoignages d’entreprises' do
         expect(page).to have_css('.fr-callout__text', exact_text: 'Vous pouvez déposer une seule demande sur le Service Public Conseillers entreprises. Les partenaires publics et parapublics compétents vous rappellent et se coordonnent pour vous apporter une réponse adaptée à votre situation.')
       end
 
-      it 'has no related testimonials section' do
-        expect(page).to have_no_css('h2', text: 'Autres témoignages')
+      it 'links to all the testimonials instead of related ones' do
+        expect(page).to have_css('h2', exact_text: 'Autres témoignages')
+        expect(page).to have_css('li > a[href="/temoignages-entreprises"]:not([class])', exact_text: 'Voir tous les témoignages d’entreprises')
       end
     end
   end
