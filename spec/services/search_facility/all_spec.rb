@@ -10,8 +10,8 @@ RSpec.describe SearchFacility::All do
 
     context 'from_siren' do
       let(:suffix_url) { "context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013" }
-      let(:entreprise_url) { "https://entreprise.api.gouv.fr/v3/insee/sirene/unites_legales/#{query}?#{suffix_url}" }
-      let(:etablissement_url) { "https://entreprise.api.gouv.fr/v3/insee/sirene/etablissements/#{siret_siege}?#{suffix_url}" }
+      let(:entreprise_url) { "https://entreprise.api.gouv.fr/v4/insee/sirene/unites_legales/#{query}?#{suffix_url}" }
+      let(:etablissement_url) { "https://entreprise.api.gouv.fr/v4/insee/sirene/etablissements/#{siret_siege}?#{suffix_url}" }
 
       let(:query) { '418166096' }
       let(:siret_siege) { '41816609600069' }
@@ -41,8 +41,8 @@ RSpec.describe SearchFacility::All do
     context 'from_siret' do
       let(:base_url) { 'https://entreprise.api.gouv.fr/v3/etablissements' }
       let(:suffix_url) { "context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013" }
-      let(:etablissement_url) { "https://entreprise.api.gouv.fr/v3/insee/sirene/etablissements/#{query}?#{suffix_url}" }
-      let(:entreprise_url) { "https://entreprise.api.gouv.fr/v3/insee/sirene/unites_legales/#{query[0..8]}?#{suffix_url}" }
+      let(:etablissement_url) { "https://entreprise.api.gouv.fr/v4/insee/sirene/etablissements/#{query}?#{suffix_url}" }
+      let(:entreprise_url) { "https://entreprise.api.gouv.fr/v4/insee/sirene/unites_legales/#{query[0..8]}?#{suffix_url}" }
       let(:query) { '41816609600069' }
 
       before do

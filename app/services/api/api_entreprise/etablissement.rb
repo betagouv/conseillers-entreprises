@@ -8,7 +8,11 @@ module Api::ApiEntreprise::Etablissement
   class Request < Api::ApiEntreprise::Request
     private
 
-    # /v3/insee/sirene/etablissements
+    def version
+      @version ||= 'v4'
+    end
+
+    # /v4/insee/sirene/etablissements
     def url_key
       @url_key ||= "insee/sirene/etablissements/"
     end

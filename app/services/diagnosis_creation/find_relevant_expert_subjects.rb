@@ -127,12 +127,17 @@ module DiagnosisCreation
 
     def accepting_naf_codes?(match_filter)
       return true if match_filter.accepted_naf_codes.blank?
-      match_filter.accepted_naf_codes.include?(facility.naf_code)
+      match_filter.accepted_naf_codes.intersect?(facility_naf2025_codes)
     end
 
     def excluding_naf_codes?(match_filter)
       return true if match_filter.excluded_naf_codes.blank?
-      match_filter.excluded_naf_codes.exclude?(facility.naf_code)
+      !match_filter.excluded_naf_codes.intersect?(facility_naf2025_codes)
+    end
+
+    # Un code NAF rév. 2 peut avoir plusieurs successeurs NAF 2025
+    def facility_naf2025_codes
+      @facility_naf2025_codes ||= NafCode.naf2025_codes(facility.naf_code)
     end
 
     def excluding_insee_codes?(match_filter)

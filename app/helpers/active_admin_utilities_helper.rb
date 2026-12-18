@@ -1,7 +1,7 @@
 module ActiveAdminUtilitiesHelper
   # Helpers pour ActiveAdmin
   def naf_a10_collection
-    I18n.t('naf_libelle_a10').map{ |n| [n.last, n.first] }
+    NafCode.a10_libelles.map{ |code, libelle| [libelle, code] }
   end
 
   def simple_effectif_collection
@@ -45,7 +45,7 @@ module ActiveAdminUtilitiesHelper
     if codes.size > 10
       raw_codes
     else
-      codes.map { |code| "#{code} - #{NafCode.naf_libelle(NafCode.level2_code(code), 'level2')}" }
+      codes.map { |code| "#{code} - #{NafCode.level2_libelle(code)}" }
         .join('<br>').html_safe
     end
   end

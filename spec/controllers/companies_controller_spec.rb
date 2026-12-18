@@ -11,8 +11,8 @@ RSpec.describe CompaniesController do
   let(:siren) { siret[0,9] }
   let(:token) { '1234' }
   let(:suffix_url) { "context=PlaceDesEntreprises&object=PlaceDesEntreprises&recipient=13002526500013" }
-  let(:etablissement_url) { "https://entreprise.api.gouv.fr/v3/insee/sirene/etablissements/#{siret}?#{suffix_url}" }
-  let(:entreprise_url) { "https://entreprise.api.gouv.fr/v3/insee/sirene/unites_legales/#{siren}?#{suffix_url}" }
+  let(:etablissement_url) { "https://entreprise.api.gouv.fr/v4/insee/sirene/etablissements/#{siret}?#{suffix_url}" }
+  let(:entreprise_url) { "https://entreprise.api.gouv.fr/v4/insee/sirene/unites_legales/#{siren}?#{suffix_url}" }
   let(:effectif_etablissement_url) { "https://entreprise.api.gouv.fr/v3/gip_mds/etablissements/#{siret}/effectifs_mensuels/#{month}/annee/#{year}?#{suffix_url}" }
   let(:effectif_entreprise_url) { "https://entreprise.api.gouv.fr/v3/gip_mds/unites_legales/#{siren}/effectifs_annuels/#{1.year.ago.year}?#{suffix_url}" }
   let(:mandataires_url) { "https://entreprise.api.gouv.fr/v3/infogreffe/rcs/unites_legales/#{siren}/mandataires_sociaux?#{suffix_url}" }

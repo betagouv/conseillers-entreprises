@@ -804,6 +804,12 @@ fr:
         landing_themes:
           restrict_dependent_destroy:
             solicitations: Vous ne pouvez pas supprimer la thématique car des sollicitations y font référence
+        match_filter:
+          attributes:
+            raw_accepted_naf_codes:
+              not_naf2025: 'contiennent des codes absents de la NAF 2025 : %{codes}'
+            raw_excluded_naf_codes:
+              not_naf2025: 'contiennent des codes absents de la NAF 2025 : %{codes}'
         qualification:
           attributes:
             qualified:
@@ -1405,6 +1411,8 @@ fr:
         notice: "%{resource_name} a été supprimé avec succès"
       update:
         notice: "%{resource_name} a été mis à jour avec succès"
+  naf_libelle:
+    code_not_found: Code non trouvé
   no_data: Données manquantes
   password:
     missing_complexity_elements: 'Il manque au mot de passe %{count} des éléments suivants : %{elements}'

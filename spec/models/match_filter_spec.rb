@@ -54,16 +54,54 @@ RSpec.describe MatchFilter do
     end
   end
 
+  describe 'NAF codes validation' do
+    %i[raw_accepted_naf_codes raw_excluded_naf_codes].each do |attribute|
+      context "with #{attribute}" do
+        let(:match_filter) { build :match_filter, :for_antenne, attribute => naf_codes }
+
+        before { match_filter.validate }
+
+        context 'when all codes are NAF 2025 codes' do
+          let(:naf_codes) { '11.01Y 4689Y' }
+
+          it { expect(match_filter).to be_valid }
+        end
+
+        context 'when there is no code' do
+          let(:naf_codes) { '' }
+
+          it { expect(match_filter).to be_valid }
+        end
+
+        context 'when some codes are not NAF 2025 codes' do
+          let(:naf_codes) { '1101Y 1101Z 1723' }
+
+          it 'names the rejected codes only' do
+            expect(match_filter.errors.details[attribute]).to eq [{ error: :not_naf2025, codes: '1101Z, 1723' }]
+          end
+        end
+      end
+    end
+
+    context 'when an old filter is updated without changing its NAF codes' do
+      let(:match_filter) { create :match_filter, :for_antenne }
+
+      before { match_filter.update_columns(accepted_naf_codes: ['1101Z']) }
+
+      it { expect(match_filter.update(effectif_min: 10)).to be true }
+    end
+  end
+
   describe '#raw_accepted_naf_codes' do
     let(:match_filter) { create :match_filter, :for_antenne, accepted_naf_codes: accepted_naf_codes }
 
     subject { match_filter.raw_accepted_naf_codes }
 
     context 'when accepted_naf_codes is not empty' do
-      let(:accepted_naf_codes) { ['1101Z', '1102A', '1102B'] }
+      let(:accepted_naf_codes) { ['1101Y', '1102G', '1102H'] }
 
       it 'returns a string of accepted_naf_codes joined by space' do
-        is_expected.to eq('1101Z 1102A 1102B')
+        is_expected.to eq('1101Y 1102G 1102H')
       end
     end
 
@@ -88,9 +126,9 @@ RSpec.describe MatchFilter do
     end
 
     context 'with proper values' do
-      let(:raw_accepted_naf_codes) { '90.01Z 9002Z' }
+      let(:raw_accepted_naf_codes) { '90.20Y 9039G' }
 
-      it { is_expected.to eq ["9001Z", "9002Z"] }
+      it { is_expected.to eq ["9020Y", "9039G"] }
     end
   end
 
@@ -100,10 +138,10 @@ RSpec.describe MatchFilter do
     subject { match_filter.raw_excluded_naf_codes }
 
     context 'when excluded_naf_codes is not empty' do
-      let(:excluded_naf_codes) { ['1101Z', '1102A', '1102B'] }
+      let(:excluded_naf_codes) { ['1101Y', '1102G', '1102H'] }
 
       it 'returns a string of excluded_naf_codes joined by space' do
-        is_expected.to eq('1101Z 1102A 1102B')
+        is_expected.to eq('1101Y 1102G 1102H')
       end
     end
 
@@ -206,7 +244,7 @@ RSpec.describe MatchFilter do
                antenne: antenne,
                min_years_of_existence: 2,
                effectif_min: 10,
-               accepted_naf_codes: ['1101Z', '1102A'])
+               accepted_naf_codes: ['1101Y', '1102G'])
       end
 
       it 'returns an array with all filter types that have values' do
