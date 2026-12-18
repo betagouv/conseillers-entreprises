@@ -57,7 +57,7 @@ module AboutSeoHelper
     add_page_schema(temoignages_entreprises_list_schema(temoignages: temoignages))
   end
 
-  def setup_temoignage_entreprise_show_seo(temoignage:, action_url:)
+  def setup_temoignage_entreprise_show_seo(temoignage:)
     title = temoignage.title
     description = temoignage.presentation.squish
 
@@ -73,7 +73,10 @@ module AboutSeoHelper
                       breadcrumb: true,
                       main_entity_id: "#{request.original_url}#article"
                     ))
-    add_page_schema(temoignage_entreprise_article_schema(temoignage: temoignage, action_url: action_url))
+    add_page_schema(temoignage_entreprise_article_schema(
+                      temoignage: temoignage,
+                      action_url: new_solicitation_url(landing_slug: temoignage.landing, landing_subject_slug: temoignage.landing_subject)
+                    ))
     add_page_schema(review_schema(author: temoignage.author, content: temoignage.quote.squish))
   end
 

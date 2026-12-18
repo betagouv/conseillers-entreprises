@@ -12,7 +12,6 @@ class About::TemoignagesEntreprisesController < PagesController
     @key = params[:id]
     @temoignage = TemoignagesEntreprises.data.fetch(@key.to_sym) { not_found }
     @related = TemoignagesEntreprises.related(@key.to_sym)
-    @new_solicitation_path = new_solicitation_path(landing_slug: @temoignage.landing, landing_subject_slug: @temoignage.landing_subject,
-                                                   mtm_campaign: 'temoignages_entreprises', mtm_kwd: @key)
+    @new_solicitation_path = new_solicitation_path(landing_slug: @temoignage.landing, landing_subject_slug: @temoignage.landing_subject, mtm_campaign: 'temoignages_entreprises', mtm_kwd: @key)
   end
 end

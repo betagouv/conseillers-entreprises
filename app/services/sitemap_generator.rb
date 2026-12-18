@@ -62,6 +62,7 @@ module SitemapGenerator
 
     @content << { temoignages: temoignages_elt }
 
+    # Témoignages d’entreprises
     temoignages_entreprises_elt = {
       loc: Rails.application.routes.url_helpers.temoignages_entreprises_url,
       priority: 0.5,
@@ -70,18 +71,21 @@ module SitemapGenerator
       changefreq: 'monthly',
       level: 1,
       lastmod: TemoignagesEntreprises.data.values.map(&:publication_date).max.iso8601,
-      elements: TemoignagesEntreprises.data.map do |key, temoignage|
-        { "temoignage_entreprise_#{key}": {
-          loc: Rails.application.routes.url_helpers.temoignages_entreprise_url(key),
-          priority: 0.3,
-          title: temoignage.title,
-          href: true,
-          changefreq: 'yearly',
-          level: 3,
-          lastmod: temoignage.publication_date.iso8601
-        } }
-      end
+      elements: []
     }
+    TemoignagesEntreprises.data.each do |key, temoignage|
+      temoignage_elt = {
+        loc: Rails.application.routes.url_helpers.temoignages_entreprise_url(key),
+        priority: 0.3,
+        title: temoignage.title,
+        href: true,
+        changefreq: 'yearly',
+        level: 3,
+        lastmod: temoignage.publication_date.iso8601
+      }
+      temoignages_entreprises_elt[:elements] << { "temoignage_entreprise_#{key}": temoignage_elt }
+    end
+
     @content << { temoignages_entreprises: temoignages_entreprises_elt }
   end
 

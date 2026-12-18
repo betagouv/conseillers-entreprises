@@ -1,4 +1,4 @@
-<% setup_temoignage_entreprise_show_seo(temoignage: @temoignage, action_url: new_solicitation_url(landing_slug: @temoignage.landing, landing_subject_slug: @temoignage.landing_subject)) %>
+<% setup_temoignage_entreprise_show_seo(temoignage: @temoignage) %>
 <%= render 'pages/breadcrumbs', title: @temoignage.title, parent: { name: t('about.temoignages_entreprises.title'), url: temoignages_entreprises_url } %>
 
 <article class="fr-container fr-py-7w">
