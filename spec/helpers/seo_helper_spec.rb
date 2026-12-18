@@ -136,7 +136,7 @@ describe SeoHelper do
       expect(schema).to include(
         '@type': 'Article',
         headline: "Comment fonctionne le crédit d'impôt pour la formation des dirigeants d'entreprise ?",
-        datePublished: Date.new(2026, 12, 9).in_time_zone.iso8601,
+        datePublished: Date.new(2026, 12, 21).in_time_zone.iso8601,
         inLanguage: 'fr-FR',
         author: { '@id': "#{helper.root_url}#organization" }
       )
