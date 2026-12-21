@@ -66,7 +66,7 @@ describe 'Témoignages d’entreprises' do
     end
 
     it 'describes the testimonials list for search engines and AI tools' do
-      json_ld = page.all('script[type="application/ld+json"]', visible: false).map(&:text).join
+      json_ld = page.all('script[type="application/ld+json"]', visible: :hidden).map(&:text).join
 
       expect(json_ld).to include('"@type":"ItemList"')
       expect(json_ld).to include('/temoignages-entreprises/avec-partenaires#article')
@@ -91,7 +91,7 @@ describe 'Témoignages d’entreprises' do
     it 'still describes every testimonial for search engines and AI tools' do
       get '/temoignages-entreprises', params: { sujet: 'recrutement-formation' }
 
-      json_ld = page.all('script[type="application/ld+json"]', visible: false).map(&:text).join
+      json_ld = page.all('script[type="application/ld+json"]', visible: :hidden).map(&:text).join
       expect(json_ld).to include('/temoignages-entreprises/seul#article')
     end
 
@@ -112,7 +112,7 @@ describe 'Témoignages d’entreprises' do
       end
 
       it 'describes the testimonial and its quote for search engines and AI tools' do
-        json_ld = page.all('script[type="application/ld+json"]', visible: false).map(&:text).join
+        json_ld = page.all('script[type="application/ld+json"]', visible: :hidden).map(&:text).join
 
         review = JSON.parse(json_ld)['@graph'].find { it['@type'] == 'Review' }
 
