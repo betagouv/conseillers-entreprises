@@ -39,7 +39,7 @@ fr:
       index:
         filter_all: Tous (%{count})
         filters_label: Filtrer par sujet
-        intro_partners: Ils ont exprimé leur besoin une seule fois et ont été rappelés par les conseillers compétents près de chez eux (ADIE, Banque de France, Chambre de Commerce et d’Industrie, Chambre de Métiers et de l’Artisanat, DGFIP, France Travail Pro, opérateurs de compétences, URSSAF, …). Ces conseillers se sont coordonnés pour mettre en commun leur expertise et apporter collectivement une réponse adaptée.
+        intro_partners: Ils ont exprimé leur besoin une seule fois et ont été rappelés par les conseillers compétents près de chez eux (ADIE, Banque de France, Chambre de Commerce et d’Industrie, Chambre de Métiers et de l’Artisanat, DGFIP, France Travail Pro, opérateurs de compétences, URSSAF, …). Ces conseillers se sont coordonnés pour mettre en commun leur expertise et apporter une réponse adaptée à leur situation.
         intro_subjects: 'Découvrez les avis et témoignages de chefs d’entreprise qui ont déjà fait appel au service sur différents sujets : Financement, difficultés, recrutement, droit du travail, développement commercial, transition écologique, numérique, transmission d''entreprise…'
         list_subtitle: Des situations concrètes, des réponses adaptées et un accompagnement par les partenaires publics et parapublics.
         list_title: Les témoignages des dirigeants
