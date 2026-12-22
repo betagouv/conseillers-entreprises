@@ -1,5 +1,5 @@
 ActiveAdmin.register SentMessage do
-  menu parent: :users, priority: 2
+  menu parent: :jobs, priority: 2
 
   scope :all, default: true
   scope :unknown
