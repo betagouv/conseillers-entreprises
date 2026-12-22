@@ -25,9 +25,19 @@ class SentMessage < ApplicationRecord
     ok: %w[opened clicks]
   }
 
+  # scopes
   # Create a scope for each status
   STATUSES.each do |status, events|
     scope status, -> { where(last_event: events) }
+  end
+  # and a more general “ko or warning” scope
+  scope :in_error, -> { where(last_event: STATUSES[:ko] + STATUSES[:warning]) }
+
+  # return only the last event for each email
+  scope :last_sent_messages, -> do
+    select('DISTINCT ON ("sent_messages"."to") "sent_messages".*')
+      .order(:to, last_event_at: :desc)
+      .where.not(last_event_at: nil)
   end
 
   ## Relations

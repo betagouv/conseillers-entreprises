@@ -2,15 +2,46 @@ require 'rails_helper'
 
 RSpec.describe SentMessage do
   describe 'scopes' do
-    subject{ described_class.ko }
+    describe 'status scope' do
+      subject{ described_class.ko }
 
-    let(:message_1) { create(:sent_message, last_event: 'invalid') }
-    let(:message_2) { create(:sent_message, last_event: 'blocked') }
-    let(:message_3) { create(:sent_message, last_event: 'opened') }
-    let(:message_4) { create(:sent_message, last_event: 'spam') }
+      let!(:message_1) { create(:sent_message, last_event: 'invalid') }
+      let!(:message_2) { create(:sent_message, last_event: 'blocked') }
+      let!(:message_3) { create(:sent_message, last_event: 'opened') }
+      let!(:message_4) { create(:sent_message, last_event: 'spam') }
 
-    it do
-      is_expected.to contain_exactly(message_1, message_2)
+      it do
+        is_expected.to contain_exactly(message_1, message_2)
+      end
+    end
+
+    describe 'in_error' do
+      subject{ described_class.in_error }
+
+      let!(:message_1) { create(:sent_message, last_event: 'invalid') }
+      let!(:message_2) { create(:sent_message, last_event: 'blocked') }
+      let!(:message_3) { create(:sent_message, last_event: 'opened') }
+      let!(:message_4) { create(:sent_message, last_event: 'spam') }
+
+      it do
+        is_expected.to contain_exactly(message_1, message_2, message_4)
+      end
+    end
+
+    describe 'last_sent_messages' do
+      subject{ described_class.last_sent_messages }
+
+      let!(:message_1) { create(:sent_message, to: 'test1@test', last_event: 'opened', last_event_at: 1.day.ago) }
+      let!(:message_2) { create(:sent_message, to: 'test1@test', last_event: 'delivered', last_event_at: 2.days.ago) }
+      let!(:message_3) { create(:sent_message, to: 'test1@test', last_event: nil, last_event_at: nil) }
+      let!(:message_4) { create(:sent_message, to: 'test2@test', last_event: nil, last_event_at: nil) }
+      let!(:message_5) { create(:sent_message, to: 'test2@test', last_event: 'loadedByProxy', last_event_at: 2.days.ago) }
+      let!(:message_6) { create(:sent_message, to: 'test2@test', last_event: 'spam', last_event_at: 1.day.ago) }
+
+      it do
+        is_expected.to contain_exactly(message_1, message_6)
+      end
+
     end
   end
 
