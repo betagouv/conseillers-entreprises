@@ -72,10 +72,10 @@ module ApplicationHelper
     if link
       tag.sup do
         path = admin_sent_messages_path('q[to_eq]': thing_with_email.email)
-        link_to "", path, class: "picto #{icon} tag--email-status", title: title, data: { status: status, turbo: false }
+        link_to "", path, class: "#{icon} tag--email-status", title: title, data: { status: status, turbo: false }
       end
     else
-      tag.sup class: "picto #{icon}", title: title, data: { status: status }
+      tag.span tag.sup class: "#{icon} tag--email-status", title: title, data: { status: status }
     end
   end
 
