@@ -543,7 +543,7 @@ describe CreateTerritorialCoverage do
                antenne: antenne,
                min_years_of_existence: 1,
                effectif_min: 10,
-               accepted_naf_codes: ['1101Z', '1102A']
+               accepted_naf_codes: ['1101Y', '1102G']
       end
       let!(:expert) { create(:expert_with_users, antenne: antenne, experts_subjects: [create(:expert_subject, institution_subject: institution_subject)]) }
       let(:antennes) { [antenne] }

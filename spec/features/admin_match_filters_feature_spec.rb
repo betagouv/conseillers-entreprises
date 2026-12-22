@@ -15,10 +15,10 @@ describe 'admin match filters form' do
     end
 
     it 'saves accepted NAF codes' do
-      fill_in "#{resource_name}_match_filters_attributes_0_raw_accepted_naf_codes", with: '4711A 4711B 9900Z'
+      fill_in "#{resource_name}_match_filters_attributes_0_raw_accepted_naf_codes", with: '4711G 4711H 9900Y'
       click_on submit_label
 
-      expect(match_filter.reload.accepted_naf_codes).to eq %w[4711A 4711B 9900Z]
+      expect(match_filter.reload.accepted_naf_codes).to eq %w[4711G 4711H 9900Y]
     end
   end
 

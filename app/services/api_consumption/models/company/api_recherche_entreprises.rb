@@ -3,6 +3,7 @@ module ApiConsumption::Models
     def self.fields
       [
         :activite_principale,
+        :activite_principale_naf25,
         :categorie_entreprise,
         :date_creation,
         :date_mise_a_jour,
@@ -27,7 +28,7 @@ module ApiConsumption::Models
     end
 
     def naf_libelle
-      @naf_libelle ||= NafCode.naf_libelle(NafCode.level2_code(activite_principale), 'level2')
+      @naf_libelle ||= NafCode.level2_libelle(activite_principale_naf25.presence || activite_principale)
     end
   end
 end

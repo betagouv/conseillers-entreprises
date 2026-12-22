@@ -22,7 +22,7 @@ RSpec.describe ApiConsumption::Company do
 
   describe 'call' do
     let(:api_company) { described_class.new(siren).call }
-    let(:api_ets_base_url) { 'https://entreprise.api.gouv.fr/v3/insee/sirene/unites_legales' }
+    let(:api_ets_base_url) { 'https://entreprise.api.gouv.fr/v4/insee/sirene/unites_legales' }
 
     before { Rails.cache.clear }
 
