@@ -123,7 +123,7 @@ fr:
       not_invited: Invitations non envoyées
       not_shared: Non partagé
       not_taken_after_3_weeks: 3 semaines sans réponse
-      ok: Transmis avec certitude
+      ok: Ouvert
       old_active_invitation_not_accepted: Invitations non acceptées (+ de 6 mois)
       opco: Opco
       qualification_in_progress: Qualifiées par l’IA, en cours
@@ -144,7 +144,7 @@ fr:
         from_visit: Analyses faites par des conseillers suite à une visite
         ko: Message bloqué ou en erreur.
         never_used: L’utilisateur devra choisir son mot de passe (recevoir une invitation ou une notification) pour se connecter
-        ok: Message transmis avec certitude.
+        ok: Message ouvert.
         unknown: Transmission en cours.
         warning: Problème potentiel de transmission. Il est possible, voire probable, que le destinataire ne l’ait pas lu.
         without_activity: Absence d’activité depuis deux ans (ni commentaire, ni refus, ni prise en charge)
@@ -577,7 +577,7 @@ fr:
         to: Destinataire
       sent_message/statuses:
         ko: Erreur
-        ok: Transmis avec certitude
+        ok: Ouvert
         unknown: En cours
         warning: Problème potentiel
       sent_message/statuses/admin:
@@ -587,8 +587,8 @@ fr:
         warning: "⚠"
       sent_message/statuses/long:
         ko: Message bloqué ou en erreur.
-        ok: Message transmis avec certitude.
-        unknown: Transmission en cours.
+        ok: Message ouvert par le destinataire.
+        unknown: Transmission du message en cours.
         warning: Problème potentiel de transmission. Il est possible, voire probable, que le destinataire ne l’ait pas lu.
       solicitation:
         code_region: Région
