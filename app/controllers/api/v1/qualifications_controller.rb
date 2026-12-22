@@ -6,12 +6,7 @@ class Api::V1::QualificationsController < Api::V1::BaseController
   require_api_key_scope ApiKey::QUALIFICATION
 
   def unqualified
-    solicitations = if ENV['FEATURE_API_SOLICITATIONS_UNQUALIFIED_RETURN_ANONYMIZED_FAKE'] == 'true'
-      AnonymizedExamples.solicitations
-    else
-      Solicitation.unqualified.qualifiable.includes!(:landing_subject, :needs)
-    end
-
+    solicitations = Solicitation.unqualified.qualifiable.includes!(:landing_subject, :needs)
     page = solicitations.page(params[:page]).per(per_page)
 
     render json: page, each_serializer: serializer, meta: { total_results: page.total_count }
