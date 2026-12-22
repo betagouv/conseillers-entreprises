@@ -5,6 +5,9 @@ ActiveAdmin.register Contact do
   #
   includes :company, :last_sent_message
 
+  scope :all, default: true
+  scope :email_in_error
+
   index do
     selectable_column
     column(:coordinates, sortable: :full_name) do |c|

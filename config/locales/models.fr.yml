@@ -105,6 +105,7 @@ fr:
       deleted: Supprimés
       diagnosis_completed: Analyses terminées
       done: Clôturé
+      email_in_error: Email en erreur
       expert_provider: Fournisseur d’experts
       for_expert: Experts
       for_need: Besoins

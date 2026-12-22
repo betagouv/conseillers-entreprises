@@ -69,6 +69,7 @@ ActiveAdmin.register Expert do
 
   scope :active, default: true
   scope :deleted
+  scope :email_in_error
   scope :with_territorial_zones
 
   scope :without_users, group: :debug

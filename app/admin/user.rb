@@ -31,6 +31,7 @@ ActiveAdmin.register User do
 
   scope I18n.t("active_admin.user.active"), :active, default: true
   scope :without_activity, show_count: false
+  scope :email_in_error
   scope :currently_absent
   scope :deleted
 
