@@ -21,7 +21,9 @@
                     = link_to(@expert.phone_number, "tel:#{@expert.phone_number}")
                 %li
                   %span.picto.ri-mail-line{ 'aria-hidden': 'true' }
-                  = mail_to @expert.email, @expert.email, class: 'break-word'
+                  %span.break-word
+                    = @expert.email
+                    = email_status_tag(@expert)
             .fr-col-md-8
               %div{ id: "display-feedbacks-#{@expert.id}" }
                 = render partial: 'feedbacks/feedback', collection: @expert.reminder_feedbacks.order(:created_at)

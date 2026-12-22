@@ -3,7 +3,7 @@ ActiveAdmin.register User do
 
   controller do
     def scoped_collection
-      base_includes = [:antenne, :institution, :experts, :experts_with_subjects]
+      base_includes = [:antenne, :institution, :experts, :experts_with_subjects, :last_sent_message]
       additional_includes = []
 
       # If using role scopes, include user_rights
@@ -31,6 +31,7 @@ ActiveAdmin.register User do
 
   scope I18n.t("active_admin.user.active"), :active, default: true
   scope :without_activity, show_count: false
+  scope :email_in_error
   scope :currently_absent
   scope :deleted
 
@@ -50,7 +51,7 @@ ActiveAdmin.register User do
     column(:full_name) do |u|
       div admin_link_to(u)
       unless u.deleted?
-        div '✉ ' + u.email
+        div safe_join(['✉ ', u.email, email_link_with_status(u)])
         div '✆ ' + u.phone_number if u.phone_number
       end
       if u.absence_end_at && u.absence_end_at >= Time.current && u.absence_start_at <= Time.current
@@ -123,7 +124,7 @@ ActiveAdmin.register User do
         end
       end
       row :full_name
-      row :email
+      row(:email) { safe_join([it.email, email_link_with_status(it)]) }
       row :phone_number
       row :institution
       row :job do |u|

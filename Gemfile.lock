@@ -178,6 +178,13 @@ GEM
       msgpack (~> 1.5)
     brakeman (8.1.1)
       racc
+    brevo (2.0.0)
+      addressable (~> 2.3, >= 2.3.0)
+      json (~> 2.1, >= 2.1.0)
+      typhoeus (~> 1.0, >= 1.0.1)
+    brevo-rails (1.1.1)
+      activesupport (> 4.3)
+      brevo (~> 2.0)
     browser (6.2.0)
     builder (3.3.0)
     bullet (8.3.1)
@@ -257,6 +264,9 @@ GEM
     dumb_delegator (1.1.0)
     erb (6.0.7)
     erubi (1.13.1)
+    ethon (0.19.2)
+      ffi (>= 1.15.0)
+      logger
     execjs (2.10.2)
       json (>= 2)
     factory_bot (6.7.0)
@@ -732,6 +742,8 @@ GEM
     turbo-rails (2.0.23)
       actionpack (>= 7.1.0)
       railties (>= 7.1.0)
+    typhoeus (1.8.0)
+      ethon (>= 0.19.2, < 0.20.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
     unicode-display_width (3.3.0)
@@ -790,6 +802,8 @@ DEPENDENCIES
   axe-core-rspec
   bootsnap
   brakeman
+  brevo
+  brevo-rails
   browser
   bullet
   byebug
