@@ -31,10 +31,11 @@ class SentMessage < ApplicationRecord
   end
 
   ## Relations
-  # dynamic relations on email; this makes it possibe to write e.g. solicitation.sent_messages
-  %i[contacts users experts solicitations].each do |association|
-    has_many association, primary_key: 'to', foreign_key: 'email', inverse_of: :last_sent_message
-  end
+  # dynamic relations on email; see also the inverse relations in EmailStatus.
+  has_many :contacts, primary_key: 'to', foreign_key: 'email', inverse_of: :last_sent_message
+  has_many :users, primary_key: 'to', foreign_key: 'email', inverse_of: :last_sent_message
+  has_many :experts, primary_key: 'to', foreign_key: 'email', inverse_of: :last_sent_message
+  has_many :solicitations, primary_key: 'to', foreign_key: 'email', inverse_of: :last_sent_message
 
   validates :message_identifier, uniqueness: true
 
