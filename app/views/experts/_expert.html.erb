@@ -1,0 +1,128 @@
+<div class="card card--expert fr-my-4w">
+  <div class="card__header <%= expert_card_class(controller, expert) %>">
+    <h2 class="fr-h4 fr-card__title">
+      <%= link_to expert.full_name.presence, quo_active_reminders_expert_path(expert), class: 'fr-card__link' %>
+    </h2>
+    <div class="fr-grid-row">
+      <div class="fr-col-7 fr-pb-2v">
+        <ul class="list-unstyled card-expert__list">
+          <li><%= t('.expert_creation_date', date: I18n.l(expert.created_at.to_date, format: :long)) %></li>
+          <% if expert.job.present? %>
+            <li>
+              <span class="picto ri-contacts-book-line" aria-hidden="true"></span>
+              <%= expert.job %>
+            </li>
+          <% end %>
+          <% if expert.antenne.present? %>
+            <li>
+              <span class="picto ri-government-line" aria-hidden="true"></span>
+              <%= expert.antenne.name %>
+            </li>
+          <% end %>
+          <% if expert.phone_number.present? %>
+            <li>
+              <span class="picto ri-phone-line" aria-hidden="true"></span>
+              <%= link_to(expert.phone_number, "tel:#{expert.phone_number}") %>
+            </li>
+          <% end %>
+          <% if expert.email.present? %>
+            <li>
+              <span class="picto ri-mail-line" aria-hidden="true"></span>
+              <span class="break-word">
+                <%= expert.email %>
+                <%= invitation_not_accepted_tag(expert.users) %>
+                <%= email_status_tag(expert) %>
+              </span>
+            </li>
+          <% end %>
+          <% if main_user_absent?(expert) %>
+            <li>
+              <p class="fr-badge fr-badge--warning"><%= t('attributes.absent_until', date: I18n.l(expert.users.first.absence_end_at, format: :sentence)) %></p>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+      <div class="fr-col-5">
+        <% expert.antenne.managers.each do |manager| %>
+          <ul class="list-unstyled card-expert__list">
+            <li>
+              <span class="picto ri-nurse-fill" aria-hidden="true"></span>
+              <%= t('.manager_name', name: manager.full_name) %>
+            </li>
+            <% if manager.job.present? %>
+              <li>
+                <span class="picto ri-contacts-book-fill" aria-hidden="true"></span>
+                <%= manager.job %>
+              </li>
+            <% end %>
+            <% if manager.phone_number.present? %>
+              <li>
+                <span class="picto ri-phone-fill" aria-hidden="true"></span>
+                <%= link_to(manager.phone_number, "tel:#{manager.phone_number}") %>
+              </li>
+            <% end %>
+            <li>
+              <span class="picto ri-mail-fill" aria-hidden="true"></span>
+              <span class="break-word">
+                <%= manager.email %>
+                <%= email_status_tag(manager) %>
+              </span>
+            </li>
+          </ul>
+        <% end %>
+      </div>
+      <div class="fr-grid-row">
+        <div class="fr-col-7">
+          <div class="fr-accordion__title">
+            <button class="fr-accordion__btn fr-btn fr-btn--secondary fr-btn--sm fr-p-2v" aria-controls="accordion-<%= expert.id %>" aria-expanded="false">
+              <%= t('.team_composition') %>
+            </button>
+          </div>
+          <div class="fr-collapse team-members" id="accordion-<%= expert.id %>">
+            <%= render partial: 'user_admin_view', collection: expert.users, as: :user %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fr-card__body">
+    <div class="fr-card__content">
+      <% cache ["received_matches", expert, expert.received_matches, expert.needs_quo_active] do %>
+        <div class="card-expert__subtitle"><%= t('.matches_total') %></div>
+        <div class="fr-tags-group">
+          <p class="fr-tag">
+            <span class="bold fr-mr-1v"><%= expert.received_matches.count %></span>
+            <%= t('.received_matches') %>
+          </p>
+          <% inbox_collections_counts(expert).each do |name, count| %>
+            <% path = polymorphic_path([name, :reminders, expert]) %>
+            <%= link_to path, class: 'fr-tag' do %>
+              <span class="bold fr-mr-1v"><%= count %></span>
+              <%= t(name, scope: 'needs.collections').downcase %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+      <% expert_last_chance_needs = expert.received_needs.reminders_to(:last_chance) %>
+      <% if expert_last_chance_needs.present? %>
+        <div class="card-expert__subtitle fr-mt-2w"><%= t('.needs_in_last_chance') %></div>
+        <div class="fr-tags-group">
+          <%= link_to expert_reminders_needs_path(expert_id: expert.id), class: 'fr-tag warning' do %>
+            <span class="bold fr-mr-1v"><%= expert_last_chance_needs.count %></span>
+            <%= t('activerecord.models.need', count: expert_last_chance_needs.count).downcase %>
+          <% end %>
+        </div>
+      <% end %>
+      <hr class="fr-mt-2v">
+      <% cache ['expert_feedbacks', expert, expert.reminder_feedbacks.ids] do %>
+        <%= render 'feedbacks/form', feedback: expert.reminder_feedbacks.new %>
+        <div class="fr-mt-3w">
+          <%= render 'experts/expert_feedbacks', expert: expert %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <div class="card__footer">
+    <%= raw build_admin_expert_card_footer(action, expert) %>
+  </div>
+</div>

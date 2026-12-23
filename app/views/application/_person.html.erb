@@ -1,0 +1,36 @@
+<div class="block-infos break-word<%= ' compact' if defined?(compact) %>">
+  <ul class="list-unstyled fr-pl-1v">
+    <% if prefix.present? %>
+      <li class="blue">
+        <b><%= prefix %></b>
+      </li>
+    <% end %>
+    <% unless defined?(name_outside) %>
+      <li class="name">
+        <b><%= name.presence %></b>
+      </li>
+    <% end %>
+    <% if suffix.present? %>
+      <li><%= suffix %></li>
+    <% end %>
+    <% if job.present? %>
+      <li>
+        <span class="picto ri-contacts-book-line" aria-hidden="true"></span>
+        <%= job %>
+      </li>
+    <% end %>
+    <% if phone_number.present? %>
+      <li>
+        <span class="picto ri-phone-line" aria-hidden="true"></span>
+        <%= link_to(phone_number, "tel:#{ERB::Util.url_encode(phone_number)}", class: 'fr-link') %>
+      </li>
+    <% end %>
+    <% if email.present? %>
+      <li>
+        <span class="picto ri-mail-line" aria-hidden="true"></span>
+        <span class="break-word"><%= email %></span>
+        <span class="fr-text--xs"><%= email_status %></span>
+      </li>
+    <% end %>
+  </ul>
+</div>
