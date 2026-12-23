@@ -1,0 +1,54 @@
+<% type = person.model_name.element %>
+<%  %>
+<dialog class="fr-modal" id="modal-<%= type %>-<%= person.id %>" aria-labelledby="modal-<%= type %>-<%= person.id %>-title" role="dialog">
+  <div class="fr-container fr-container--fluid fr-container-md">
+    <div class="fr-grid-row fr-grid-row--center">
+      <div class="fr-col-12 fr-col-md-8 fr-col-lg-6">
+        <div class="fr-modal__body">
+          <div class="fr-modal__header">
+            <button class="fr-btn--close fr-btn" aria-controls="modal-<%= type %>-<%= person.id %>" title="<%= t('navbar.close') %>">
+              <%= t('navbar.close') %>
+            </button>
+          </div>
+          <div class="fr-modal__content">
+            <h1 class="fr-modal__title" id="modal-<%= type %>-<%= person.id %>-title">
+              <span class="fr-icon-arrow-right-line fr-icon--lg" aria-hidden="true"></span>
+              <%= person.full_name %>
+            </h1>
+            <%= person_block(person, name_outside: true) %>
+            <div class="fr-callout fr-mb-0 fr-p-2w">
+              <p class="fr-text--sm">
+                <span class="ri-information-line fr-mr-1v" aria-hidden="true"></span>
+                <%= t('.confidentiality_notice') %>
+              </p>
+            </div>
+            <% if defined?(managers_antenne) %>
+              <hr class="fr-mt-3w">
+              <div class="block-infos">
+                <ul class="list-unstyled fr-pl-1v">
+                  <% managers_antenne.managers.each do |manager| %>
+                    <li>
+                      <span class="picto ri-nurse-fill" aria-hidden="true"></span>
+                      <%= t('.manager_name', name: manager.full_name) %>
+                    </li>
+                    <li>
+                      <span class="picto ri-mail-fill" aria-hidden="true"></span>
+                      <div class="break-word">
+                        <%= manager.email %>
+                        <%= email_status_tag(manager) %>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="picto ri-phone-fill" aria-hidden="true"></span>
+                      <%= link_to(manager.phone_number, "tel:#{manager.phone_number}") %>
+                    </li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

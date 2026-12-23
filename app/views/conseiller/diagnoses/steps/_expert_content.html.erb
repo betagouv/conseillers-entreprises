@@ -1,0 +1,23 @@
+<div class="fr-container">
+  <div class="fr-grid-row">
+    <div class="fr-col">
+      <h3 class="fr-text--lead fr-m-0"><%= expert.antenne %></h3>
+      <p class="fr-text--sm bold fr-m-0">
+        <%= expert.full_name %>
+        <%= invitation_not_accepted_tag(expert.users) %>
+        <%= email_status_tag(expert) %>
+      </p>
+      <p class="fr-text--sm fr-m-0"><%= expert.job %></p>
+      <% if main_user_absent?(expert) %>
+        <p class="fr-badge fr-badge--warning"><%= t('attributes.absent_until', date: I18n.l(expert.users.first.absence_end_at, format: :sentence)) %></p>
+      <% end %>
+    </div>
+    <div class="fr-col">
+      <ul class="fr-m-0">
+        <% experts_subjects.each do |expert_subject| %>
+          <li><%= [expert_subject.institution_subject, expert_subject.intervention_criteria].compact_blank.join(' — ') %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</div>

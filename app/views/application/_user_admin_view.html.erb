@@ -1,0 +1,31 @@
+<div class="block-infos compact fr-text-sm">
+  <ul class="list-unstyled fr-pl-1v">
+    <li class="name">
+      <b>
+        <%= link_to user.full_name, admin_user_path(user), title: t('admin_link') %>
+      </b>
+    </li>
+    <% if user.job.present? %>
+      <li>
+        <span class="picto ri-contacts-book-line" aria-hidden="true"></span>
+        <%= user.job %>
+      </li>
+    <% end %>
+    <% if user.phone_number.present? %>
+      <li>
+        <span class="picto ri-phone-line" aria-hidden="true"></span>
+        <%= link_to(user.phone_number, "tel:#{ERB::Util.url_encode(user.phone_number)}", class: 'fr-link fr-text--sm') %>
+      </li>
+    <% end %>
+    <% if user.email.present? %>
+      <li>
+        <span class="picto ri-mail-line" aria-hidden="true"></span>
+        <span class="break-word fr-text--sm">
+          <%= user.email %>
+          <%= invitation_not_accepted_tag(user) %>
+          <%= email_status_tag(user) %>
+        </span>
+      </li>
+    <% end %>
+  </ul>
+</div>

@@ -1,0 +1,50 @@
+<% title = @expert.full_name %>
+<% meta title: title %>
+<% content_for :callout do %>
+  <div class="fr-callout fr-callout--c-expert">
+    <details>
+      <summary>
+        <h4><%= @expert.full_name %></h4>
+      </summary>
+      <p>
+        <div class="block-infos">
+          <div class="fr-grid-row fr-mt-5w">
+            <div class="fr-col-md-4">
+              <ul class="list-unstyled fr-pl-1v">
+                <% if @expert.job.present? %>
+                  <li>
+                    <span class="picto ri-contacts-book-line" aria-hidden="true"></span>
+                    <%= @expert.job %>
+                  </li>
+                <% end %>
+                <% if @expert.phone_number.present? %>
+                  <li>
+                    <span class="picto ri-phone-line" aria-hidden="true"></span>
+                    <%= link_to(@expert.phone_number, "tel:#{@expert.phone_number}") %>
+                  </li>
+                <% end %>
+                <li>
+                  <span class="picto ri-mail-line" aria-hidden="true"></span>
+                  <span class="break-word">
+                    <%= @expert.email %>
+                    <%= email_status_tag(@expert) %>
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div class="fr-col-md-8">
+              <div id="display-feedbacks-<%= @expert.id %>">
+                <%= render partial: 'feedbacks/feedback', collection: @expert.reminder_feedbacks.order(:created_at) %>
+              </div>
+              <%= render 'feedbacks/form', feedback: @expert.reminder_feedbacks.new %>
+            </div>
+          </div>
+        </div>
+      </p>
+    </details>
+  </div>
+<% end %>
+<% content_for :header, render('reminders/header', title: title, section: :experts, expert: @expert) %>
+<% content_for :menu, render('expert_menu', expert: @expert, collections_counts: @inbox_collections_counts) %>
+<% content_for :search, render('needs/search', needs: @needs, collection_name: @collection_name) %>
+<%= render 'reminders/needs', received_needs: @needs, action: @action %>
